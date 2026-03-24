@@ -1,0 +1,3867 @@
+27793 1625
+node_size:	 27793
+rel_size:	 3250
+triple_size:	 666281
+loading raw data...
+total ent num: 27793, rel num: 1624
+94.56% entities have images,  follow_neirbor_img_num is 1462,  follow_all_img_num is 50
+image feature shape: torch.Size([27793, 4096])
+#left entity : 14951, #right entity: 12842
+#left entity not in train set: 12382, #right entity not in train set: 10273
+relation feature shape: torch.Size([27793, 1000])
+attribute feature shape: torch.Size([27793, 1000])
+total params num 12351071
+MyGram model details:
+MultiModalEncoderMrFusion(
+  (rel_fc): Linear(in_features=1000, out_features=300, bias=True)
+  (att_fc): Linear(in_features=1000, out_features=300, bias=True)
+  (img_fc): Linear(in_features=4096, out_features=300, bias=True)
+  (dropout): Dropout(p=0.0, inplace=False)
+  (ent_embedding): Embedding(27793, 300)
+  (rel_embedding): Embedding(3250, 300)
+  (rel_fc_dual): Linear(in_features=3250, out_features=300, bias=True)
+  (e_encoder): RRGAT(
+    (activation): Tanh()
+    (attn_kernels): ParameterList(
+        (0): Parameter containing: [torch.float32 of size 300x1 (cuda:0)]
+        (1): Parameter containing: [torch.float32 of size 300x1 (cuda:0)]
+    )
+    (emb_atten_cat): MultiModalFusion()
+  )
+  (r_encoder): RRGAT(
+    (activation): Tanh()
+    (attn_kernels): ParameterList(
+        (0): Parameter containing: [torch.float32 of size 300x1 (cuda:0)]
+        (1): Parameter containing: [torch.float32 of size 300x1 (cuda:0)]
+    )
+    (emb_atten_cat): MultiModalFusion()
+  )
+  (joint_encoder): InteractionMoE(
+    (reweight): MLPReWeighting(
+      (mlp): MLP(
+        (drop): Dropout(p=0.5, inplace=False)
+        (network): Sequential(
+          (0): Linear(in_features=900, out_features=256, bias=True)
+          (1): ReLU()
+          (2): Dropout(p=0.5, inplace=False)
+          (3): Linear(in_features=256, out_features=5, bias=True)
+        )
+      )
+    )
+    (interaction_experts): ModuleList(
+      (0-4): 5 x InteractionExpert(
+        (fusion_model): MultiModalFusion()
+      )
+    )
+  )
+  (Sc): StructureCompensator(
+    (fusion): MultiModalFusion()
+  )
+)
+optimiser details:
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+-----dataset summary-----
+dataset:	 /root/autodl-tmp/data/mmkg/FBDB15K
+triple num:	 691241
+entity num:	 27793
+relation num:	 1624
+train ill num:	 2569 	test ill num:	 10277
+-------------------------
+model config is:
+Namespace(file_dir='/root/autodl-tmp/data/mmkg/FBDB15K', rate=0.2, cuda=True, seed=2023, epochs=1000, check_point=10, hidden_units='300,300,300', heads='2,2', instance_normalization=False, lr=0.0005, weight_decay=0, dropout=0.0, attn_dropout=0.0, dist=2, csls=True, csls_k=3, il=True, semi_learn_step=5, il_start=50, bsize=3500, unsup=False, unsup_mode='img', unsup_k=1000, lta_split=0, tau=0.1, tau2=4.0, alpha=0.2, with_weight=1, structure_encoder='Dualmodal-joint-LMF', ab_weight=0.5, projection=False, attr_dim=300, img_dim=300, name_dim=100, char_dim=100, w_gcn=True, w_rel=True, w_attr=True, w_name=False, w_char=False, w_img=True, inner_view_num=6, word_embedding='glove', use_project_head=False, zoom=0.1, reduction='mean', save_path='save_pkl', pred_name='2025-12-02-13-37_FBDB15K_0.2', img_dp_ratio=1.0, ms_alpha=0.1, ms_beta=40.0, ms_base=0.5, bi_adapter=True, adapter_choice=0, use_mean_img=True, use_zero_img=False, use_ms_loss=True, use_sheduler=False, sheduler_gamma=0.98, use_sheduler_cos=False, num_warmup_steps=200, num_training_steps=1000, cl_use_bce=False, joint_use_nce=True, joint_use_bce=False, joint_use_icl=False, use_joint_loss=True, Dual_num_layer=1, fusion_type='attention', joint_type=1, use_proxy=True, LMFrank=8, use_GphForward=1, use_simple_lr=False, add_other_modal=0, fusion_beta=0.0, Is_LMFSoftmax=0, mr_fusion_type=7, final_fusion_type=0, hidden_size=300, intermediate_size=400, num_attention_heads=1, num_hidden_layers=1, position_embedding_type='absolute', use_intermediate=1)
+[start training...] 
+train_ill length: 2569
+ joint loss: 7.708322, loss_all: 4.254159,
+[epoch 0] loss_all: 4.254159
+train_ill length: 2569
+ joint loss: 7.133377, loss_all: 3.966593,
+[epoch 1] loss_all: 3.966593
+train_ill length: 2569
+ joint loss: 6.798957, loss_all: 3.799231,
+[epoch 2] loss_all: 3.799231
+train_ill length: 2569
+ joint loss: 6.498548, loss_all: 3.648897,
+[epoch 3] loss_all: 3.648897
+train_ill length: 2569
+ joint loss: 6.204289, loss_all: 3.501603,
+[epoch 4] loss_all: 3.501603
+train_ill length: 2569
+ joint loss: 5.942006, loss_all: 3.370347,
+[epoch 5] loss_all: 3.370347
+train_ill length: 2569
+ joint loss: 5.715677, loss_all: 3.257066,
+[epoch 6] loss_all: 3.257066
+train_ill length: 2569
+ joint loss: 5.508403, loss_all: 3.153257,
+[epoch 7] loss_all: 3.153257
+train_ill length: 2569
+ joint loss: 5.310652, loss_all: 3.054258,
+[epoch 8] loss_all: 3.054258
+train_ill length: 2569
+ joint loss: 5.122212, loss_all: 2.959926,
+[epoch 9] loss_all: 2.959926
+
+[epoch 9] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.0372 0.1319 0.2917], mr = 406.780, mrr = 0.072, time = 2.9302 s 
+r2l: acc of top [1, 10, 50] = [0.0413 0.1355 0.2958], mr = 416.680, mrr = 0.076, time = 2.9306 s 
+
+train_ill length: 2569
+ joint loss: 4.943351, loss_all: 2.870327,
+[epoch 10] loss_all: 2.870327
+train_ill length: 2569
+ joint loss: 4.773770, loss_all: 2.785427,
+[epoch 11] loss_all: 2.785427
+train_ill length: 2569
+ joint loss: 4.608941, loss_all: 2.702923,
+[epoch 12] loss_all: 2.702923
+train_ill length: 2569
+ joint loss: 4.450800, loss_all: 2.623701,
+[epoch 13] loss_all: 2.623701
+train_ill length: 2569
+ joint loss: 4.299973, loss_all: 2.548176,
+[epoch 14] loss_all: 2.548176
+train_ill length: 2569
+ joint loss: 4.152789, loss_all: 2.474479,
+[epoch 15] loss_all: 2.474479
+train_ill length: 2569
+ joint loss: 4.009420, loss_all: 2.402737,
+[epoch 16] loss_all: 2.402737
+train_ill length: 2569
+ joint loss: 3.872861, loss_all: 2.334348,
+[epoch 17] loss_all: 2.334348
+train_ill length: 2569
+ joint loss: 3.738598, loss_all: 2.267111,
+[epoch 18] loss_all: 2.267111
+train_ill length: 2569
+ joint loss: 3.610608, loss_all: 2.203045,
+[epoch 19] loss_all: 2.203045
+
+[epoch 19] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.0682 0.2318 0.4644], mr = 214.298, mrr = 0.124, time = 2.8665 s 
+r2l: acc of top [1, 10, 50] = [0.0725 0.2303 0.4664], mr = 219.887, mrr = 0.127, time = 2.8668 s 
+
+train_ill length: 2569
+ joint loss: 3.483207, loss_all: 2.139242,
+[epoch 20] loss_all: 2.139242
+train_ill length: 2569
+ joint loss: 3.361436, loss_all: 2.078258,
+[epoch 21] loss_all: 2.078258
+train_ill length: 2569
+ joint loss: 3.241219, loss_all: 2.018073,
+[epoch 22] loss_all: 2.018073
+train_ill length: 2569
+ joint loss: 3.125988, loss_all: 1.960376,
+[epoch 23] loss_all: 1.960376
+train_ill length: 2569
+ joint loss: 3.015154, loss_all: 1.904903,
+[epoch 24] loss_all: 1.904903
+train_ill length: 2569
+ joint loss: 2.907444, loss_all: 1.850982,
+[epoch 25] loss_all: 1.850982
+train_ill length: 2569
+ joint loss: 2.805095, loss_all: 1.799753,
+[epoch 26] loss_all: 1.799753
+train_ill length: 2569
+ joint loss: 2.705167, loss_all: 1.749654,
+[epoch 27] loss_all: 1.749654
+train_ill length: 2569
+ joint loss: 2.609514, loss_all: 1.701785,
+[epoch 28] loss_all: 1.701785
+train_ill length: 2569
+ joint loss: 2.518196, loss_all: 1.656076,
+[epoch 29] loss_all: 1.656076
+
+[epoch 29] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.1205 0.3638 0.6189], mr = 138.544, mrr = 0.201, time = 2.9724 s 
+r2l: acc of top [1, 10, 50] = [0.1189 0.3659 0.618 ], mr = 142.904, mrr = 0.200, time = 2.9727 s 
+
+train_ill length: 2569
+ joint loss: 2.429574, loss_all: 1.611724,
+[epoch 30] loss_all: 1.611724
+train_ill length: 2569
+ joint loss: 2.344710, loss_all: 1.569191,
+[epoch 31] loss_all: 1.569191
+train_ill length: 2569
+ joint loss: 2.263740, loss_all: 1.528682,
+[epoch 32] loss_all: 1.528682
+train_ill length: 2569
+ joint loss: 2.185200, loss_all: 1.489317,
+[epoch 33] loss_all: 1.489317
+train_ill length: 2569
+ joint loss: 2.109665, loss_all: 1.451462,
+[epoch 34] loss_all: 1.451462
+train_ill length: 2569
+ joint loss: 2.038779, loss_all: 1.415956,
+[epoch 35] loss_all: 1.415956
+train_ill length: 2569
+ joint loss: 1.969260, loss_all: 1.381116,
+[epoch 36] loss_all: 1.381116
+train_ill length: 2569
+ joint loss: 1.903760, loss_all: 1.348314,
+[epoch 37] loss_all: 1.348314
+train_ill length: 2569
+ joint loss: 1.839986, loss_all: 1.316370,
+[epoch 38] loss_all: 1.316370
+train_ill length: 2569
+ joint loss: 1.779298, loss_all: 1.285946,
+[epoch 39] loss_all: 1.285946
+
+[epoch 39] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.1777 0.4785 0.7196], mr = 99.765, mrr = 0.276, time = 2.9819 s 
+r2l: acc of top [1, 10, 50] = [0.1806 0.4809 0.7246], mr = 105.833, mrr = 0.280, time = 2.9823 s 
+
+train_ill length: 2569
+ joint loss: 1.721187, loss_all: 1.256845,
+[epoch 40] loss_all: 1.256845
+train_ill length: 2569
+ joint loss: 1.666186, loss_all: 1.229215,
+[epoch 41] loss_all: 1.229215
+train_ill length: 2569
+ joint loss: 1.612958, loss_all: 1.202546,
+[epoch 42] loss_all: 1.202546
+train_ill length: 2569
+ joint loss: 1.562233, loss_all: 1.177094,
+[epoch 43] loss_all: 1.177094
+train_ill length: 2569
+ joint loss: 1.513887, loss_all: 1.152880,
+[epoch 44] loss_all: 1.152880
+train_ill length: 2569
+ joint loss: 1.467691, loss_all: 1.129664,
+[epoch 45] loss_all: 1.129664
+train_ill length: 2569
+ joint loss: 1.423681, loss_all: 1.107584,
+[epoch 46] loss_all: 1.107584
+train_ill length: 2569
+ joint loss: 1.381820, loss_all: 1.086575,
+[epoch 47] loss_all: 1.086575
+train_ill length: 2569
+ joint loss: 1.341547, loss_all: 1.066338,
+[epoch 48] loss_all: 1.066338
+train_ill length: 2569
+ joint loss: 1.303182, loss_all: 1.047019,
+[epoch 49] loss_all: 1.047019
+
+[epoch 49] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.2357 0.5625 0.7758], mr = 80.307, mrr = 0.344, time = 2.8967 s 
+r2l: acc of top [1, 10, 50] = [0.2417 0.5661 0.7803], mr = 86.393, mrr = 0.349, time = 2.8970 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 2569
+ joint loss: 1.266555, loss_all: 1.028624,
+[epoch 50] loss_all: 1.028624
+train_ill length: 2569
+ joint loss: 2.205765, loss_all: 1.498161,
+[epoch 51] loss_all: 1.498161
+train_ill length: 2569
+ joint loss: 1.335290, loss_all: 1.062828,
+[epoch 52] loss_all: 1.062828
+train_ill length: 2569
+ joint loss: 2.095659, loss_all: 1.442920,
+[epoch 53] loss_all: 1.442920
+train_ill length: 2569
+ joint loss: 1.267984, loss_all: 1.028979,
+[epoch 54] loss_all: 1.028979
+[epoch 54] #links in candidate set: 2815
+train_ill length: 2569
+ joint loss: 1.997973, loss_all: 1.393851,
+[epoch 55] loss_all: 1.393851
+train_ill length: 2569
+ joint loss: 1.203111, loss_all: 0.996350,
+[epoch 56] loss_all: 0.996350
+train_ill length: 2569
+ joint loss: 1.907928, loss_all: 1.348594,
+[epoch 57] loss_all: 1.348594
+train_ill length: 2569
+ joint loss: 1.144262, loss_all: 0.966772,
+[epoch 58] loss_all: 0.966772
+train_ill length: 2569
+ joint loss: 1.824404, loss_all: 1.306726,
+[epoch 59] loss_all: 1.306726
+[epoch 59] #links in candidate set: 1865
+
+[epoch 59] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.3202 0.647  0.8257], mr = 64.538, mrr = 0.429, time = 2.9092 s 
+r2l: acc of top [1, 10, 50] = [0.3249 0.6493 0.8267], mr = 71.208, mrr = 0.435, time = 2.9095 s 
+
+train_ill length: 2569
+ joint loss: 1.090488, loss_all: 0.939689,
+[epoch 60] loss_all: 0.939689
+train_ill length: 2569
+ joint loss: 1.746596, loss_all: 1.267577,
+[epoch 61] loss_all: 1.267577
+train_ill length: 2569
+ joint loss: 1.041116, loss_all: 0.914781,
+[epoch 62] loss_all: 0.914781
+train_ill length: 2569
+ joint loss: 1.673847, loss_all: 1.231021,
+[epoch 63] loss_all: 1.231021
+train_ill length: 2569
+ joint loss: 0.995595, loss_all: 0.891788,
+[epoch 64] loss_all: 0.891788
+[epoch 64] #links in candidate set: 1749
+train_ill length: 2569
+ joint loss: 1.605700, loss_all: 1.196742,
+[epoch 65] loss_all: 1.196742
+train_ill length: 2569
+ joint loss: 0.953378, loss_all: 0.870542,
+[epoch 66] loss_all: 0.870542
+train_ill length: 2569
+ joint loss: 1.541727, loss_all: 1.164576,
+[epoch 67] loss_all: 1.164576
+train_ill length: 2569
+ joint loss: 0.914162, loss_all: 0.850671,
+[epoch 68] loss_all: 0.850671
+train_ill length: 2569
+ joint loss: 1.481400, loss_all: 1.134181,
+[epoch 69] loss_all: 1.134181
+[epoch 69] #links in candidate set: 1712
+
+[epoch 69] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.3766 0.6882 0.85  ], mr = 58.967, mrr = 0.482, time = 3.0332 s 
+r2l: acc of top [1, 10, 50] = [0.379  0.6961 0.8524], mr = 65.620, mrr = 0.487, time = 3.0335 s 
+
+train_ill length: 2569
+ joint loss: 0.877617, loss_all: 0.832226,
+[epoch 70] loss_all: 0.832226
+train_ill length: 2569
+ joint loss: 1.424627, loss_all: 1.105551,
+[epoch 71] loss_all: 1.105551
+train_ill length: 2569
+ joint loss: 0.843507, loss_all: 0.814893,
+[epoch 72] loss_all: 0.814893
+train_ill length: 2569
+ joint loss: 1.370973, loss_all: 1.078516,
+[epoch 73] loss_all: 1.078516
+train_ill length: 2569
+ joint loss: 0.811551, loss_all: 0.798752,
+[epoch 74] loss_all: 0.798752
+[epoch 74] #links in candidate set: 1633
+train_ill length: 2569
+ joint loss: 1.320328, loss_all: 1.052995,
+[epoch 75] loss_all: 1.052995
+train_ill length: 2569
+ joint loss: 0.781688, loss_all: 0.783609,
+[epoch 76] loss_all: 0.783609
+train_ill length: 2569
+ joint loss: 1.272477, loss_all: 1.028792,
+[epoch 77] loss_all: 1.028792
+train_ill length: 2569
+ joint loss: 0.753671, loss_all: 0.769328,
+[epoch 78] loss_all: 0.769328
+train_ill length: 2569
+ joint loss: 1.227181, loss_all: 1.005947,
+[epoch 79] loss_all: 1.005947
+[epoch 79] #links in candidate set: 1607
+
+[epoch 79] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.4162 0.716  0.8618], mr = 56.837, mrr = 0.518, time = 2.9964 s 
+r2l: acc of top [1, 10, 50] = [0.421  0.724  0.8643], mr = 63.714, mrr = 0.526, time = 2.9967 s 
+
+train_ill length: 2569
+ joint loss: 0.727340, loss_all: 0.755984,
+[epoch 80] loss_all: 0.755984
+train_ill length: 2569
+ joint loss: 1.184309, loss_all: 0.984302,
+[epoch 81] loss_all: 0.984302
+train_ill length: 2569
+ joint loss: 0.702650, loss_all: 0.743446,
+[epoch 82] loss_all: 0.743446
+train_ill length: 2569
+ joint loss: 1.143589, loss_all: 0.963750,
+[epoch 83] loss_all: 0.963750
+train_ill length: 2569
+ joint loss: 0.679377, loss_all: 0.731564,
+[epoch 84] loss_all: 0.731564
+[epoch 84] #links in candidate set: 1544
+train_ill length: 2569
+ joint loss: 1.105029, loss_all: 0.944250,
+[epoch 85] loss_all: 0.944250
+train_ill length: 2569
+ joint loss: 0.657417, loss_all: 0.720389,
+[epoch 86] loss_all: 0.720389
+train_ill length: 2569
+ joint loss: 1.068261, loss_all: 0.925651,
+[epoch 87] loss_all: 0.925651
+train_ill length: 2569
+ joint loss: 0.636610, loss_all: 0.709757,
+[epoch 88] loss_all: 0.709757
+train_ill length: 2569
+ joint loss: 1.033375, loss_all: 0.907968,
+[epoch 89] loss_all: 0.907968
+[epoch 89] #links in candidate set: 1525
+
+[epoch 89] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.4487 0.7387 0.8711], mr = 56.396, mrr = 0.547, time = 2.9120 s 
+r2l: acc of top [1, 10, 50] = [0.4532 0.7477 0.8737], mr = 63.952, mrr = 0.555, time = 2.9123 s 
+
+train_ill length: 2569
+ joint loss: 0.617015, loss_all: 0.699727,
+[epoch 90] loss_all: 0.699727
+train_ill length: 2569
+ joint loss: 1.000221, loss_all: 0.891218,
+[epoch 91] loss_all: 0.891218
+train_ill length: 2569
+ joint loss: 0.598455, loss_all: 0.690225,
+[epoch 92] loss_all: 0.690225
+train_ill length: 2569
+ joint loss: 0.968628, loss_all: 0.875243,
+[epoch 93] loss_all: 0.875243
+train_ill length: 2569
+ joint loss: 0.580882, loss_all: 0.681269,
+[epoch 94] loss_all: 0.681269
+[epoch 94] #links in candidate set: 1492
+train_ill length: 2569
+ joint loss: 0.938547, loss_all: 0.859921,
+[epoch 95] loss_all: 0.859921
+train_ill length: 2569
+ joint loss: 0.564219, loss_all: 0.672701,
+[epoch 96] loss_all: 0.672701
+train_ill length: 2569
+ joint loss: 0.909880, loss_all: 0.845399,
+[epoch 97] loss_all: 0.845399
+train_ill length: 2569
+ joint loss: 0.548363, loss_all: 0.664548,
+[epoch 98] loss_all: 0.664548
+train_ill length: 2569
+ joint loss: 0.882458, loss_all: 0.831438,
+[epoch 99] loss_all: 0.831438
+[epoch 99] #links in candidate set: 1475
+
+#new_links_elect: 1475
+train_ill.shape: (4044, 2)
+#true_links: 1277
+true link ratio: 86.6%
+#entity not in train set: 10907 (left) 8798 (right)
+
+[epoch 99] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.4733 0.7551 0.8779], mr = 57.145, mrr = 0.570, time = 2.8808 s 
+r2l: acc of top [1, 10, 50] = [0.4792 0.7625 0.8786], mr = 65.222, mrr = 0.578, time = 2.8811 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 4044
+ joint loss: 1.166355, loss_all: 0.973335,
+ joint loss: 0.355655, loss_all: 0.567985,
+[epoch 100] loss_all: 1.541320
+train_ill length: 4044
+ joint loss: 1.331812, loss_all: 1.055926,
+ joint loss: 0.395124, loss_all: 0.587582,
+[epoch 101] loss_all: 1.643508
+train_ill length: 4044
+ joint loss: 1.191197, loss_all: 0.985522,
+ joint loss: 0.345176, loss_all: 0.562511,
+[epoch 102] loss_all: 1.548033
+train_ill length: 4044
+ joint loss: 1.268932, loss_all: 1.024275,
+ joint loss: 0.394877, loss_all: 0.587248,
+[epoch 103] loss_all: 1.611523
+train_ill length: 4044
+ joint loss: 1.146955, loss_all: 0.963180,
+ joint loss: 0.304040, loss_all: 0.541722,
+[epoch 104] loss_all: 1.504902
+[epoch 104] #links in candidate set: 3245
+train_ill length: 4044
+ joint loss: 1.234356, loss_all: 1.006674,
+ joint loss: 0.322684, loss_all: 0.550838,
+[epoch 105] loss_all: 1.557511
+train_ill length: 4044
+ joint loss: 1.094612, loss_all: 0.936694,
+ joint loss: 0.296429, loss_all: 0.537602,
+[epoch 106] loss_all: 1.474296
+train_ill length: 4044
+ joint loss: 1.181030, loss_all: 0.979785,
+ joint loss: 0.337550, loss_all: 0.558044,
+[epoch 107] loss_all: 1.537829
+train_ill length: 4044
+ joint loss: 1.049955, loss_all: 0.914127,
+ joint loss: 0.294697, loss_all: 0.536498,
+[epoch 108] loss_all: 1.450625
+train_ill length: 4044
+ joint loss: 1.133142, loss_all: 0.955584,
+ joint loss: 0.323670, loss_all: 0.550848,
+[epoch 109] loss_all: 1.506433
+[epoch 109] #links in candidate set: 2860
+
+[epoch 109] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.5212 0.7804 0.8881], mr = 53.653, mrr = 0.612, time = 2.9193 s 
+r2l: acc of top [1, 10, 50] = [0.5319 0.7887 0.8887], mr = 63.934, mrr = 0.622, time = 2.9196 s 
+
+train_ill length: 4044
+ joint loss: 1.017809, loss_all: 0.897796,
+ joint loss: 0.260241, loss_all: 0.519012,
+[epoch 110] loss_all: 1.416808
+train_ill length: 4044
+ joint loss: 1.102920, loss_all: 0.940231,
+ joint loss: 0.290372, loss_all: 0.533957,
+[epoch 111] loss_all: 1.474187
+train_ill length: 4044
+ joint loss: 0.990128, loss_all: 0.883699,
+ joint loss: 0.244525, loss_all: 0.510897,
+[epoch 112] loss_all: 1.394596
+train_ill length: 4044
+ joint loss: 1.071721, loss_all: 0.924325,
+ joint loss: 0.267039, loss_all: 0.521983,
+[epoch 113] loss_all: 1.446308
+train_ill length: 4044
+ joint loss: 0.954870, loss_all: 0.865730,
+ joint loss: 0.231415, loss_all: 0.504003,
+[epoch 114] loss_all: 1.369733
+[epoch 114] #links in candidate set: 2768
+train_ill length: 4044
+ joint loss: 1.038484, loss_all: 0.907389,
+ joint loss: 0.260995, loss_all: 0.518645,
+[epoch 115] loss_all: 1.426034
+train_ill length: 4044
+ joint loss: 0.919104, loss_all: 0.847573,
+ joint loss: 0.240293, loss_all: 0.508167,
+[epoch 116] loss_all: 1.355740
+train_ill length: 4044
+ joint loss: 1.014955, loss_all: 0.895329,
+ joint loss: 0.242636, loss_all: 0.509170,
+[epoch 117] loss_all: 1.404499
+train_ill length: 4044
+ joint loss: 0.899551, loss_all: 0.837492,
+ joint loss: 0.215372, loss_all: 0.495402,
+[epoch 118] loss_all: 1.332894
+train_ill length: 4044
+ joint loss: 0.984269, loss_all: 0.879714,
+ joint loss: 0.231213, loss_all: 0.503186,
+[epoch 119] loss_all: 1.382900
+[epoch 119] #links in candidate set: 2719
+
+[epoch 119] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.5472 0.7933 0.895 ], mr = 53.047, mrr = 0.634, time = 3.0099 s 
+r2l: acc of top [1, 10, 50] = [0.5571 0.8007 0.8937], mr = 64.282, mrr = 0.643, time = 3.0102 s 
+
+train_ill length: 4044
+ joint loss: 0.876775, loss_all: 0.825833,
+ joint loss: 0.203119, loss_all: 0.489006,
+[epoch 120] loss_all: 1.314839
+train_ill length: 4044
+ joint loss: 0.957234, loss_all: 0.865879,
+ joint loss: 0.222682, loss_all: 0.498603,
+[epoch 121] loss_all: 1.364483
+train_ill length: 4044
+ joint loss: 0.849495, loss_all: 0.811843,
+ joint loss: 0.207736, loss_all: 0.490964,
+[epoch 122] loss_all: 1.302807
+train_ill length: 4044
+ joint loss: 0.932356, loss_all: 0.853189,
+ joint loss: 0.215977, loss_all: 0.494999,
+[epoch 123] loss_all: 1.348187
+train_ill length: 4044
+ joint loss: 0.831898, loss_all: 0.802830,
+ joint loss: 0.177442, loss_all: 0.475602,
+[epoch 124] loss_all: 1.278433
+[epoch 124] #links in candidate set: 2667
+train_ill length: 4044
+ joint loss: 0.906338, loss_all: 0.839881,
+ joint loss: 0.205843, loss_all: 0.489633,
+[epoch 125] loss_all: 1.329514
+train_ill length: 4044
+ joint loss: 0.800430, loss_all: 0.786762,
+ joint loss: 0.194072, loss_all: 0.483583,
+[epoch 126] loss_all: 1.270345
+train_ill length: 4044
+ joint loss: 0.880807, loss_all: 0.826856,
+ joint loss: 0.207592, loss_all: 0.490248,
+[epoch 127] loss_all: 1.317104
+train_ill length: 4044
+ joint loss: 0.786779, loss_all: 0.779656,
+ joint loss: 0.173598, loss_all: 0.473065,
+[epoch 128] loss_all: 1.252721
+train_ill length: 4044
+ joint loss: 0.861299, loss_all: 0.816808,
+ joint loss: 0.206080, loss_all: 0.489198,
+[epoch 129] loss_all: 1.306006
+[epoch 129] #links in candidate set: 2622
+
+[epoch 129] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.5661 0.8043 0.8984], mr = 53.168, mrr = 0.650, time = 2.9424 s 
+r2l: acc of top [1, 10, 50] = [0.576  0.8099 0.8987], mr = 64.984, mrr = 0.659, time = 2.9427 s 
+
+train_ill length: 4044
+ joint loss: 0.768310, loss_all: 0.770156,
+ joint loss: 0.178925, loss_all: 0.475464,
+[epoch 130] loss_all: 1.245620
+train_ill length: 4044
+ joint loss: 0.835430, loss_all: 0.803563,
+ joint loss: 0.202838, loss_all: 0.487267,
+[epoch 131] loss_all: 1.290830
+train_ill length: 4044
+ joint loss: 0.749996, loss_all: 0.760687,
+ joint loss: 0.171304, loss_all: 0.471341,
+[epoch 132] loss_all: 1.232029
+train_ill length: 4044
+ joint loss: 0.818510, loss_all: 0.794791,
+ joint loss: 0.191147, loss_all: 0.481109,
+[epoch 133] loss_all: 1.275900
+train_ill length: 4044
+ joint loss: 0.735800, loss_all: 0.753337,
+ joint loss: 0.152279, loss_all: 0.461576,
+[epoch 134] loss_all: 1.214913
+[epoch 134] #links in candidate set: 2579
+train_ill length: 4044
+ joint loss: 0.799060, loss_all: 0.784797,
+ joint loss: 0.179309, loss_all: 0.474921,
+[epoch 135] loss_all: 1.259718
+train_ill length: 4044
+ joint loss: 0.719473, loss_all: 0.744842,
+ joint loss: 0.149333, loss_all: 0.459772,
+[epoch 136] loss_all: 1.204615
+train_ill length: 4044
+ joint loss: 0.781734, loss_all: 0.775795,
+ joint loss: 0.169474, loss_all: 0.469665,
+[epoch 137] loss_all: 1.245459
+train_ill length: 4044
+ joint loss: 0.705335, loss_all: 0.737484,
+ joint loss: 0.144586, loss_all: 0.457110,
+[epoch 138] loss_all: 1.194595
+train_ill length: 4044
+ joint loss: 0.758651, loss_all: 0.764010,
+ joint loss: 0.181834, loss_all: 0.475602,
+[epoch 139] loss_all: 1.239612
+[epoch 139] #links in candidate set: 2532
+
+[epoch 139] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.5803 0.812  0.9013], mr = 53.645, mrr = 0.662, time = 2.8978 s 
+r2l: acc of top [1, 10, 50] = [0.5911 0.8155 0.9008], mr = 65.731, mrr = 0.671, time = 2.8981 s 
+
+train_ill length: 4044
+ joint loss: 0.681735, loss_all: 0.725386,
+ joint loss: 0.157884, loss_all: 0.463461,
+[epoch 140] loss_all: 1.188847
+train_ill length: 4044
+ joint loss: 0.746967, loss_all: 0.757855,
+ joint loss: 0.170356, loss_all: 0.469549,
+[epoch 141] loss_all: 1.227403
+train_ill length: 4044
+ joint loss: 0.672280, loss_all: 0.720372,
+ joint loss: 0.137290, loss_all: 0.452877,
+[epoch 142] loss_all: 1.173248
+train_ill length: 4044
+ joint loss: 0.727947, loss_all: 0.748067,
+ joint loss: 0.173130, loss_all: 0.470659,
+[epoch 143] loss_all: 1.218726
+train_ill length: 4044
+ joint loss: 0.660384, loss_all: 0.714125,
+ joint loss: 0.141223, loss_all: 0.454544,
+[epoch 144] loss_all: 1.168670
+[epoch 144] #links in candidate set: 2497
+train_ill length: 4044
+ joint loss: 0.720853, loss_all: 0.744213,
+ joint loss: 0.147286, loss_all: 0.457430,
+[epoch 145] loss_all: 1.201643
+train_ill length: 4044
+ joint loss: 0.647250, loss_all: 0.707294,
+ joint loss: 0.132143, loss_all: 0.449741,
+[epoch 146] loss_all: 1.157035
+train_ill length: 4044
+ joint loss: 0.703654, loss_all: 0.735326,
+ joint loss: 0.141783, loss_all: 0.454390,
+[epoch 147] loss_all: 1.189716
+train_ill length: 4044
+ joint loss: 0.632864, loss_all: 0.699781,
+ joint loss: 0.136036, loss_all: 0.451367,
+[epoch 148] loss_all: 1.151147
+train_ill length: 4044
+ joint loss: 0.686547, loss_all: 0.726481,
+ joint loss: 0.141637, loss_all: 0.454026,
+[epoch 149] loss_all: 1.180507
+[epoch 149] #links in candidate set: 2460
+
+#new_links_elect: 2460
+train_ill.shape: (6504, 2)
+#true_links: 2183
+true link ratio: 88.7%
+#entity not in train set: 8447 (left) 6338 (right)
+
+[epoch 149] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.5929 0.8168 0.9036], mr = 54.798, mrr = 0.672, time = 2.9510 s 
+r2l: acc of top [1, 10, 50] = [0.6023 0.8187 0.9033], mr = 67.249, mrr = 0.680, time = 2.9513 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 6504
+ joint loss: 1.169652, loss_all: 0.967869,
+ joint loss: 1.092899, loss_all: 0.929492,
+[epoch 150] loss_all: 1.897362
+train_ill length: 6504
+ joint loss: 1.188661, loss_all: 0.977261,
+ joint loss: 1.096912, loss_all: 0.931387,
+[epoch 151] loss_all: 1.908648
+train_ill length: 6504
+ joint loss: 1.121144, loss_all: 0.943386,
+ joint loss: 1.029380, loss_all: 0.897504,
+[epoch 152] loss_all: 1.840890
+train_ill length: 6504
+ joint loss: 1.141170, loss_all: 0.953259,
+ joint loss: 1.039341, loss_all: 0.902344,
+[epoch 153] loss_all: 1.855603
+train_ill length: 6504
+ joint loss: 1.084807, loss_all: 0.924981,
+ joint loss: 0.968524, loss_all: 0.866839,
+[epoch 154] loss_all: 1.791819
+[epoch 154] #links in candidate set: 2384
+train_ill length: 6504
+ joint loss: 1.081504, loss_all: 0.923205,
+ joint loss: 1.009558, loss_all: 0.887233,
+[epoch 155] loss_all: 1.810438
+train_ill length: 6504
+ joint loss: 1.035812, loss_all: 0.900231,
+ joint loss: 0.939197, loss_all: 0.851923,
+[epoch 156] loss_all: 1.752154
+train_ill length: 6504
+ joint loss: 1.061639, loss_all: 0.912995,
+ joint loss: 0.943640, loss_all: 0.853996,
+[epoch 157] loss_all: 1.766991
+train_ill length: 6504
+ joint loss: 1.000364, loss_all: 0.882268,
+ joint loss: 0.904595, loss_all: 0.834383,
+[epoch 158] loss_all: 1.716651
+train_ill length: 6504
+ joint loss: 1.006674, loss_all: 0.885260,
+ joint loss: 0.921312, loss_all: 0.842579,
+[epoch 159] loss_all: 1.727839
+[epoch 159] #links in candidate set: 2131
+
+[epoch 159] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6126 0.8301 0.9095], mr = 51.610, mrr = 0.690, time = 3.0894 s 
+r2l: acc of top [1, 10, 50] = [0.6212 0.8321 0.9103], mr = 63.951, mrr = 0.696, time = 3.0897 s 
+
+train_ill length: 6504
+ joint loss: 0.955830, loss_all: 0.859777,
+ joint loss: 0.875835, loss_all: 0.819780,
+[epoch 160] loss_all: 1.679557
+train_ill length: 6504
+ joint loss: 0.970747, loss_all: 0.867096,
+ joint loss: 0.899117, loss_all: 0.831281,
+[epoch 161] loss_all: 1.698377
+train_ill length: 6504
+ joint loss: 0.927447, loss_all: 0.845301,
+ joint loss: 0.848412, loss_all: 0.805784,
+[epoch 162] loss_all: 1.651085
+train_ill length: 6504
+ joint loss: 0.941952, loss_all: 0.852426,
+ joint loss: 0.864979, loss_all: 0.813939,
+[epoch 163] loss_all: 1.666365
+train_ill length: 6504
+ joint loss: 0.903771, loss_all: 0.833248,
+ joint loss: 0.807168, loss_all: 0.784947,
+[epoch 164] loss_all: 1.618195
+[epoch 164] #links in candidate set: 2070
+train_ill length: 6504
+ joint loss: 0.914168, loss_all: 0.838268,
+ joint loss: 0.832093, loss_all: 0.797231,
+[epoch 165] loss_all: 1.635499
+train_ill length: 6504
+ joint loss: 0.853214, loss_all: 0.807745,
+ joint loss: 0.810401, loss_all: 0.786339,
+[epoch 166] loss_all: 1.594084
+train_ill length: 6504
+ joint loss: 0.875302, loss_all: 0.818596,
+ joint loss: 0.817686, loss_all: 0.789788,
+[epoch 167] loss_all: 1.608384
+train_ill length: 6504
+ joint loss: 0.845202, loss_all: 0.803478,
+ joint loss: 0.767491, loss_all: 0.764623,
+[epoch 168] loss_all: 1.568101
+train_ill length: 6504
+ joint loss: 0.859329, loss_all: 0.810391,
+ joint loss: 0.782106, loss_all: 0.771779,
+[epoch 169] loss_all: 1.582170
+[epoch 169] #links in candidate set: 2006
+
+[epoch 169] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6251 0.8365 0.9121], mr = 51.223, mrr = 0.700, time = 2.8826 s 
+r2l: acc of top [1, 10, 50] = [0.6312 0.8374 0.9127], mr = 63.465, mrr = 0.705, time = 2.8829 s 
+
+train_ill length: 6504
+ joint loss: 0.821828, loss_all: 0.791551,
+ joint loss: 0.750781, loss_all: 0.756028,
+[epoch 170] loss_all: 1.547579
+train_ill length: 6504
+ joint loss: 0.845830, loss_all: 0.803350,
+ joint loss: 0.752731, loss_all: 0.756801,
+[epoch 171] loss_all: 1.560151
+train_ill length: 6504
+ joint loss: 0.806574, loss_all: 0.783622,
+ joint loss: 0.721043, loss_all: 0.740857,
+[epoch 172] loss_all: 1.524479
+train_ill length: 6504
+ joint loss: 0.818481, loss_all: 0.789459,
+ joint loss: 0.738010, loss_all: 0.749223,
+[epoch 173] loss_all: 1.538682
+train_ill length: 6504
+ joint loss: 0.786704, loss_all: 0.773472,
+ joint loss: 0.697418, loss_all: 0.728829,
+[epoch 174] loss_all: 1.502300
+[epoch 174] #links in candidate set: 1970
+train_ill length: 6504
+ joint loss: 0.800922, loss_all: 0.780421,
+ joint loss: 0.715960, loss_all: 0.737940,
+[epoch 175] loss_all: 1.518361
+train_ill length: 6504
+ joint loss: 0.763141, loss_all: 0.761439,
+ joint loss: 0.684871, loss_all: 0.722304,
+[epoch 176] loss_all: 1.483743
+train_ill length: 6504
+ joint loss: 0.774676, loss_all: 0.767072,
+ joint loss: 0.700081, loss_all: 0.729774,
+[epoch 177] loss_all: 1.496845
+train_ill length: 6504
+ joint loss: 0.744723, loss_all: 0.751989,
+ joint loss: 0.669310, loss_all: 0.714283,
+[epoch 178] loss_all: 1.466272
+train_ill length: 6504
+ joint loss: 0.756537, loss_all: 0.757799,
+ joint loss: 0.685140, loss_all: 0.722100,
+[epoch 179] loss_all: 1.479899
+[epoch 179] #links in candidate set: 1940
+
+[epoch 179] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6343 0.8395 0.9146], mr = 51.852, mrr = 0.707, time = 2.8910 s 
+r2l: acc of top [1, 10, 50] = [0.6401 0.8427 0.9133], mr = 63.994, mrr = 0.712, time = 2.8913 s 
+
+train_ill length: 6504
+ joint loss: 0.730737, loss_all: 0.744734,
+ joint loss: 0.652226, loss_all: 0.705479,
+[epoch 180] loss_all: 1.450213
+train_ill length: 6504
+ joint loss: 0.736494, loss_all: 0.747505,
+ joint loss: 0.666368, loss_all: 0.712442,
+[epoch 181] loss_all: 1.459947
+train_ill length: 6504
+ joint loss: 0.709592, loss_all: 0.733930,
+ joint loss: 0.645507, loss_all: 0.701887,
+[epoch 182] loss_all: 1.435818
+train_ill length: 6504
+ joint loss: 0.722151, loss_all: 0.740101,
+ joint loss: 0.653462, loss_all: 0.705757,
+[epoch 183] loss_all: 1.445859
+train_ill length: 6504
+ joint loss: 0.702120, loss_all: 0.729915,
+ joint loss: 0.618286, loss_all: 0.687998,
+[epoch 184] loss_all: 1.417914
+[epoch 184] #links in candidate set: 1919
+train_ill length: 6504
+ joint loss: 0.708758, loss_all: 0.733162,
+ joint loss: 0.632595, loss_all: 0.695080,
+[epoch 185] loss_all: 1.428242
+train_ill length: 6504
+ joint loss: 0.680468, loss_all: 0.718890,
+ joint loss: 0.610242, loss_all: 0.683777,
+[epoch 186] loss_all: 1.402667
+train_ill length: 6504
+ joint loss: 0.699073, loss_all: 0.728001,
+ joint loss: 0.618919, loss_all: 0.687924,
+[epoch 187] loss_all: 1.415925
+train_ill length: 6504
+ joint loss: 0.669241, loss_all: 0.713033,
+ joint loss: 0.597461, loss_all: 0.677143,
+[epoch 188] loss_all: 1.390176
+train_ill length: 6504
+ joint loss: 0.681705, loss_all: 0.719052,
+ joint loss: 0.603160, loss_all: 0.679780,
+[epoch 189] loss_all: 1.398832
+[epoch 189] #links in candidate set: 1899
+
+[epoch 189] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6407 0.8425 0.9152], mr = 53.036, mrr = 0.712, time = 3.0354 s 
+r2l: acc of top [1, 10, 50] = [0.6461 0.8443 0.9144], mr = 65.135, mrr = 0.717, time = 3.0357 s 
+
+train_ill length: 6504
+ joint loss: 0.652420, loss_all: 0.704289,
+ joint loss: 0.588683, loss_all: 0.672420,
+[epoch 190] loss_all: 1.376709
+train_ill length: 6504
+ joint loss: 0.670336, loss_all: 0.713098,
+ joint loss: 0.592801, loss_all: 0.674331,
+[epoch 191] loss_all: 1.387429
+train_ill length: 6504
+ joint loss: 0.641276, loss_all: 0.698454,
+ joint loss: 0.575967, loss_all: 0.665799,
+[epoch 192] loss_all: 1.364253
+train_ill length: 6504
+ joint loss: 0.659625, loss_all: 0.707510,
+ joint loss: 0.580656, loss_all: 0.668025,
+[epoch 193] loss_all: 1.375535
+train_ill length: 6504
+ joint loss: 0.630136, loss_all: 0.692626,
+ joint loss: 0.558943, loss_all: 0.657029,
+[epoch 194] loss_all: 1.349655
+[epoch 194] #links in candidate set: 1877
+train_ill length: 6504
+ joint loss: 0.639989, loss_all: 0.697380,
+ joint loss: 0.578401, loss_all: 0.666586,
+[epoch 195] loss_all: 1.363967
+train_ill length: 6504
+ joint loss: 0.620882, loss_all: 0.687753,
+ joint loss: 0.546865, loss_all: 0.650744,
+[epoch 196] loss_all: 1.338497
+train_ill length: 6504
+ joint loss: 0.630840, loss_all: 0.692528,
+ joint loss: 0.564513, loss_all: 0.659364,
+[epoch 197] loss_all: 1.351892
+train_ill length: 6504
+ joint loss: 0.601768, loss_all: 0.677889,
+ joint loss: 0.547826, loss_all: 0.650918,
+[epoch 198] loss_all: 1.328807
+train_ill length: 6504
+ joint loss: 0.620564, loss_all: 0.687111,
+ joint loss: 0.552793, loss_all: 0.653226,
+[epoch 199] loss_all: 1.340337
+[epoch 199] #links in candidate set: 1863
+
+#new_links_elect: 1863
+train_ill.shape: (8367, 2)
+#true_links: 1534
+true link ratio: 82.3%
+#entity not in train set: 6584 (left) 4475 (right)
+
+[epoch 199] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6455 0.8437 0.9149], mr = 54.670, mrr = 0.716, time = 2.9915 s 
+r2l: acc of top [1, 10, 50] = [0.6508 0.8464 0.913 ], mr = 66.701, mrr = 0.720, time = 2.9918 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 8367
+ joint loss: 0.888247, loss_all: 0.820857,
+ joint loss: 0.910080, loss_all: 0.831773,
+ joint loss: 0.510712, loss_all: 0.632089,
+[epoch 200] loss_all: 2.284719
+train_ill length: 8367
+ joint loss: 0.917041, loss_all: 0.835193,
+ joint loss: 0.894881, loss_all: 0.824113,
+ joint loss: 0.471364, loss_all: 0.612355,
+[epoch 201] loss_all: 2.271662
+train_ill length: 8367
+ joint loss: 0.871789, loss_all: 0.812369,
+ joint loss: 0.870438, loss_all: 0.811694,
+ joint loss: 0.456946, loss_all: 0.604948,
+[epoch 202] loss_all: 2.229011
+train_ill length: 8367
+ joint loss: 0.853457, loss_all: 0.803084,
+ joint loss: 0.872693, loss_all: 0.812702,
+ joint loss: 0.479036, loss_all: 0.615873,
+[epoch 203] loss_all: 2.231659
+train_ill length: 8367
+ joint loss: 0.833449, loss_all: 0.792997,
+ joint loss: 0.841729, loss_all: 0.797137,
+ joint loss: 0.455536, loss_all: 0.604041,
+[epoch 204] loss_all: 2.194175
+[epoch 204] #links in candidate set: 1610
+train_ill length: 8367
+ joint loss: 0.825623, loss_all: 0.788903,
+ joint loss: 0.841489, loss_all: 0.796836,
+ joint loss: 0.463612, loss_all: 0.607897,
+[epoch 205] loss_all: 2.193636
+train_ill length: 8367
+ joint loss: 0.806214, loss_all: 0.779117,
+ joint loss: 0.839004, loss_all: 0.795512,
+ joint loss: 0.397416, loss_all: 0.574718,
+[epoch 206] loss_all: 2.149347
+train_ill length: 8367
+ joint loss: 0.813752, loss_all: 0.782750,
+ joint loss: 0.821799, loss_all: 0.786774,
+ joint loss: 0.419176, loss_all: 0.585463,
+[epoch 207] loss_all: 2.154986
+train_ill length: 8367
+ joint loss: 0.793142, loss_all: 0.772301,
+ joint loss: 0.786559, loss_all: 0.769009,
+ joint loss: 0.406058, loss_all: 0.578759,
+[epoch 208] loss_all: 2.120069
+train_ill length: 8367
+ joint loss: 0.779188, loss_all: 0.765202,
+ joint loss: 0.809477, loss_all: 0.780347,
+ joint loss: 0.403049, loss_all: 0.577133,
+[epoch 209] loss_all: 2.122681
+[epoch 209] #links in candidate set: 1469
+
+[epoch 209] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6527 0.8475 0.9167], mr = 53.323, mrr = 0.723, time = 2.9222 s 
+r2l: acc of top [1, 10, 50] = [0.6602 0.8502 0.9153], mr = 64.966, mrr = 0.728, time = 2.9225 s 
+
+train_ill length: 8367
+ joint loss: 0.777712, loss_all: 0.764377,
+ joint loss: 0.771173, loss_all: 0.761108,
+ joint loss: 0.385711, loss_all: 0.568377,
+[epoch 210] loss_all: 2.093861
+train_ill length: 8367
+ joint loss: 0.768684, loss_all: 0.759675,
+ joint loss: 0.771776, loss_all: 0.761221,
+ joint loss: 0.404046, loss_all: 0.577356,
+[epoch 211] loss_all: 2.098250
+train_ill length: 8367
+ joint loss: 0.754197, loss_all: 0.752313,
+ joint loss: 0.747161, loss_all: 0.748795,
+ joint loss: 0.391593, loss_all: 0.571011,
+[epoch 212] loss_all: 2.072119
+train_ill length: 8367
+ joint loss: 0.759438, loss_all: 0.754770,
+ joint loss: 0.747037, loss_all: 0.748569,
+ joint loss: 0.386620, loss_all: 0.568361,
+[epoch 213] loss_all: 2.071699
+train_ill length: 8367
+ joint loss: 0.728687, loss_all: 0.739288,
+ joint loss: 0.733042, loss_all: 0.741466,
+ joint loss: 0.375166, loss_all: 0.562528,
+[epoch 214] loss_all: 2.043282
+[epoch 214] #links in candidate set: 1417
+train_ill length: 8367
+ joint loss: 0.731292, loss_all: 0.740392,
+ joint loss: 0.735902, loss_all: 0.742697,
+ joint loss: 0.369145, loss_all: 0.559318,
+[epoch 215] loss_all: 2.042407
+train_ill length: 8367
+ joint loss: 0.715480, loss_all: 0.732347,
+ joint loss: 0.717404, loss_all: 0.733309,
+ joint loss: 0.355858, loss_all: 0.552536,
+[epoch 216] loss_all: 2.018193
+train_ill length: 8367
+ joint loss: 0.720469, loss_all: 0.734736,
+ joint loss: 0.721327, loss_all: 0.735165,
+ joint loss: 0.348015, loss_all: 0.548508,
+[epoch 217] loss_all: 2.018409
+train_ill length: 8367
+ joint loss: 0.712566, loss_all: 0.730615,
+ joint loss: 0.694171, loss_all: 0.721417,
+ joint loss: 0.346077, loss_all: 0.547370,
+[epoch 218] loss_all: 1.999402
+train_ill length: 8367
+ joint loss: 0.699484, loss_all: 0.723919,
+ joint loss: 0.708218, loss_all: 0.728286,
+ joint loss: 0.343093, loss_all: 0.545724,
+[epoch 219] loss_all: 1.997928
+[epoch 219] #links in candidate set: 1379
+
+[epoch 219] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.657  0.8516 0.9172], mr = 53.632, mrr = 0.726, time = 3.0934 s 
+r2l: acc of top [1, 10, 50] = [0.6639 0.8522 0.9152], mr = 65.670, mrr = 0.731, time = 3.0938 s 
+
+train_ill length: 8367
+ joint loss: 0.688171, loss_all: 0.718091,
+ joint loss: 0.677508, loss_all: 0.712759,
+ joint loss: 0.347164, loss_all: 0.547587,
+[epoch 220] loss_all: 1.978437
+train_ill length: 8367
+ joint loss: 0.686964, loss_all: 0.717335,
+ joint loss: 0.690913, loss_all: 0.719309,
+ joint loss: 0.337469, loss_all: 0.542587,
+[epoch 221] loss_all: 1.979231
+train_ill length: 8367
+ joint loss: 0.668847, loss_all: 0.708167,
+ joint loss: 0.685202, loss_all: 0.716344,
+ joint loss: 0.313999, loss_all: 0.530743,
+[epoch 222] loss_all: 1.955253
+train_ill length: 8367
+ joint loss: 0.675296, loss_all: 0.711212,
+ joint loss: 0.667333, loss_all: 0.707230,
+ joint loss: 0.327861, loss_all: 0.537494,
+[epoch 223] loss_all: 1.955936
+train_ill length: 8367
+ joint loss: 0.658727, loss_all: 0.702811,
+ joint loss: 0.654132, loss_all: 0.700514,
+ joint loss: 0.318871, loss_all: 0.532884,
+[epoch 224] loss_all: 1.936209
+[epoch 224] #links in candidate set: 1352
+train_ill length: 8367
+ joint loss: 0.661642, loss_all: 0.704106,
+ joint loss: 0.658228, loss_all: 0.702399,
+ joint loss: 0.320734, loss_all: 0.533652,
+[epoch 225] loss_all: 1.940157
+train_ill length: 8367
+ joint loss: 0.647085, loss_all: 0.696686,
+ joint loss: 0.655508, loss_all: 0.700897,
+ joint loss: 0.300834, loss_all: 0.523561,
+[epoch 226] loss_all: 1.921144
+train_ill length: 8367
+ joint loss: 0.657987, loss_all: 0.702009,
+ joint loss: 0.644983, loss_all: 0.695507,
+ joint loss: 0.315225, loss_all: 0.530628,
+[epoch 227] loss_all: 1.928144
+train_ill length: 8367
+ joint loss: 0.640323, loss_all: 0.692988,
+ joint loss: 0.637552, loss_all: 0.691602,
+ joint loss: 0.292582, loss_all: 0.519117,
+[epoch 228] loss_all: 1.903707
+train_ill length: 8367
+ joint loss: 0.630230, loss_all: 0.687752,
+ joint loss: 0.646703, loss_all: 0.695988,
+ joint loss: 0.301940, loss_all: 0.523606,
+[epoch 229] loss_all: 1.907347
+[epoch 229] #links in candidate set: 1327
+
+[epoch 229] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6586 0.851  0.9163], mr = 54.720, mrr = 0.728, time = 2.9155 s 
+r2l: acc of top [1, 10, 50] = [0.6663 0.8535 0.9155], mr = 67.028, mrr = 0.733, time = 2.9159 s 
+
+train_ill length: 8367
+ joint loss: 0.632087, loss_all: 0.688574,
+ joint loss: 0.617219, loss_all: 0.681140,
+ joint loss: 0.296052, loss_all: 0.520557,
+[epoch 230] loss_all: 1.890270
+train_ill length: 8367
+ joint loss: 0.623926, loss_all: 0.684380,
+ joint loss: 0.627249, loss_all: 0.686042,
+ joint loss: 0.299127, loss_all: 0.521981,
+[epoch 231] loss_all: 1.892403
+train_ill length: 8367
+ joint loss: 0.606302, loss_all: 0.675379,
+ joint loss: 0.621993, loss_all: 0.683224,
+ joint loss: 0.288140, loss_all: 0.516298,
+[epoch 232] loss_all: 1.874901
+train_ill length: 8367
+ joint loss: 0.615373, loss_all: 0.679791,
+ joint loss: 0.610772, loss_all: 0.677491,
+ joint loss: 0.297352, loss_all: 0.520781,
+[epoch 233] loss_all: 1.878063
+train_ill length: 8367
+ joint loss: 0.605144, loss_all: 0.674515,
+ joint loss: 0.603151, loss_all: 0.673519,
+ joint loss: 0.292191, loss_all: 0.518038,
+[epoch 234] loss_all: 1.866072
+[epoch 234] #links in candidate set: 1309
+train_ill length: 8367
+ joint loss: 0.610748, loss_all: 0.677177,
+ joint loss: 0.607582, loss_all: 0.675594,
+ joint loss: 0.283283, loss_all: 0.513444,
+[epoch 235] loss_all: 1.866215
+train_ill length: 8367
+ joint loss: 1.051887, loss_all: 0.897553,
+ joint loss: 1.049063, loss_all: 0.896141,
+ joint loss: 0.591266, loss_all: 0.667242,
+[epoch 236] loss_all: 2.460936
+train_ill length: 8367
+ joint loss: 1.049198, loss_all: 0.896091,
+ joint loss: 1.030265, loss_all: 0.886624,
+ joint loss: 0.562775, loss_all: 0.652879,
+[epoch 237] loss_all: 2.435593
+train_ill length: 8367
+ joint loss: 1.025565, loss_all: 0.884130,
+ joint loss: 1.007557, loss_all: 0.875126,
+ joint loss: 0.532520, loss_all: 0.637607,
+[epoch 238] loss_all: 2.396863
+train_ill length: 8367
+ joint loss: 1.008713, loss_all: 0.875537,
+ joint loss: 1.002903, loss_all: 0.872632,
+ joint loss: 0.543508, loss_all: 0.642935,
+[epoch 239] loss_all: 2.391104
+[epoch 239] #links in candidate set: 921
+
+[epoch 239] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6325 0.8364 0.9132], mr = 38.258, mrr = 0.705, time = 2.9386 s 
+r2l: acc of top [1, 10, 50] = [0.6385 0.8387 0.9118], mr = 48.372, mrr = 0.709, time = 2.9389 s 
+
+train_ill length: 8367
+ joint loss: 0.983673, loss_all: 0.862866,
+ joint loss: 0.978776, loss_all: 0.860417,
+ joint loss: 0.532130, loss_all: 0.637095,
+[epoch 240] loss_all: 2.360378
+train_ill length: 8367
+ joint loss: 0.976465, loss_all: 0.859146,
+ joint loss: 0.980712, loss_all: 0.861269,
+ joint loss: 0.524085, loss_all: 0.632955,
+[epoch 241] loss_all: 2.353370
+train_ill length: 8367
+ joint loss: 0.959857, loss_all: 0.850705,
+ joint loss: 0.955238, loss_all: 0.848395,
+ joint loss: 0.497535, loss_all: 0.619543,
+[epoch 242] loss_all: 2.318643
+train_ill length: 8367
+ joint loss: 0.959430, loss_all: 0.850302,
+ joint loss: 0.961958, loss_all: 0.851566,
+ joint loss: 0.493923, loss_all: 0.617548,
+[epoch 243] loss_all: 2.319417
+train_ill length: 8367
+ joint loss: 0.936296, loss_all: 0.838600,
+ joint loss: 0.935671, loss_all: 0.838288,
+ joint loss: 0.482968, loss_all: 0.611936,
+[epoch 244] loss_all: 2.288823
+[epoch 244] #links in candidate set: 896
+train_ill length: 8367
+ joint loss: 0.938860, loss_all: 0.839692,
+ joint loss: 0.936013, loss_all: 0.838269,
+ joint loss: 0.480456, loss_all: 0.610490,
+[epoch 245] loss_all: 2.288451
+train_ill length: 8367
+ joint loss: 0.914415, loss_all: 0.827353,
+ joint loss: 0.920172, loss_all: 0.830232,
+ joint loss: 0.471263, loss_all: 0.605777,
+[epoch 246] loss_all: 2.263362
+train_ill length: 8367
+ joint loss: 0.928255, loss_all: 0.834115,
+ joint loss: 0.906308, loss_all: 0.823141,
+ joint loss: 0.479905, loss_all: 0.609939,
+[epoch 247] loss_all: 2.267195
+train_ill length: 8367
+ joint loss: 0.881827, loss_all: 0.810714,
+ joint loss: 0.909348, loss_all: 0.824474,
+ joint loss: 0.468369, loss_all: 0.603985,
+[epoch 248] loss_all: 2.239173
+train_ill length: 8367
+ joint loss: 0.902997, loss_all: 0.821220,
+ joint loss: 0.899477, loss_all: 0.819460,
+ joint loss: 0.465841, loss_all: 0.602642,
+[epoch 249] loss_all: 2.243322
+[epoch 249] #links in candidate set: 885
+
+#new_links_elect: 885
+train_ill.shape: (9252, 2)
+#true_links: 660
+true link ratio: 74.6%
+#entity not in train set: 5699 (left) 3590 (right)
+
+[epoch 249] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6426 0.8443 0.918 ], mr = 37.397, mrr = 0.714, time = 2.9996 s 
+r2l: acc of top [1, 10, 50] = [0.647  0.8466 0.916 ], mr = 47.938, mrr = 0.717, time = 2.9999 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 9252
+ joint loss: 0.987518, loss_all: 0.863310,
+ joint loss: 1.010334, loss_all: 0.874718,
+ joint loss: 0.785187, loss_all: 0.762145,
+[epoch 250] loss_all: 2.500174
+train_ill length: 9252
+ joint loss: 0.995992, loss_all: 0.867390,
+ joint loss: 1.002801, loss_all: 0.870794,
+ joint loss: 0.770563, loss_all: 0.754675,
+[epoch 251] loss_all: 2.492859
+train_ill length: 9252
+ joint loss: 0.965042, loss_all: 0.851749,
+ joint loss: 0.993411, loss_all: 0.865934,
+ joint loss: 0.747461, loss_all: 0.742959,
+[epoch 252] loss_all: 2.460641
+train_ill length: 9252
+ joint loss: 0.982486, loss_all: 0.860365,
+ joint loss: 0.989282, loss_all: 0.863763,
+ joint loss: 0.735735, loss_all: 0.736990,
+[epoch 253] loss_all: 2.461118
+train_ill length: 9252
+ joint loss: 0.955601, loss_all: 0.846781,
+ joint loss: 0.958713, loss_all: 0.848336,
+ joint loss: 0.735026, loss_all: 0.736493,
+[epoch 254] loss_all: 2.431610
+[epoch 254] #links in candidate set: 1109
+train_ill length: 9252
+ joint loss: 0.965199, loss_all: 0.851378,
+ joint loss: 0.967675, loss_all: 0.852616,
+ joint loss: 0.723464, loss_all: 0.730510,
+[epoch 255] loss_all: 2.434504
+train_ill length: 9252
+ joint loss: 0.940328, loss_all: 0.838827,
+ joint loss: 0.948313, loss_all: 0.842820,
+ joint loss: 0.705793, loss_all: 0.721560,
+[epoch 256] loss_all: 2.403207
+train_ill length: 9252
+ joint loss: 0.945625, loss_all: 0.841302,
+ joint loss: 0.945750, loss_all: 0.841365,
+ joint loss: 0.710271, loss_all: 0.723625,
+[epoch 257] loss_all: 2.406291
+train_ill length: 9252
+ joint loss: 0.919557, loss_all: 0.828127,
+ joint loss: 0.921061, loss_all: 0.828879,
+ joint loss: 0.705913, loss_all: 0.721305,
+[epoch 258] loss_all: 2.378311
+train_ill length: 9252
+ joint loss: 0.925030, loss_all: 0.830708,
+ joint loss: 0.933131, loss_all: 0.834758,
+ joint loss: 0.701231, loss_all: 0.718808,
+[epoch 259] loss_all: 2.384274
+[epoch 259] #links in candidate set: 970
+
+[epoch 259] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6498 0.8496 0.9194], mr = 37.374, mrr = 0.720, time = 2.8752 s 
+r2l: acc of top [1, 10, 50] = [0.653  0.8517 0.9182], mr = 47.893, mrr = 0.723, time = 2.8755 s 
+
+train_ill length: 9252
+ joint loss: 0.907053, loss_all: 0.821588,
+ joint loss: 0.912460, loss_all: 0.824291,
+ joint loss: 0.680640, loss_all: 0.708381,
+[epoch 260] loss_all: 2.354261
+train_ill length: 9252
+ joint loss: 0.909825, loss_all: 0.822790,
+ joint loss: 0.912795, loss_all: 0.824275,
+ joint loss: 0.687551, loss_all: 0.711653,
+[epoch 261] loss_all: 2.358718
+train_ill length: 9252
+ joint loss: 0.896235, loss_all: 0.815864,
+ joint loss: 0.880335, loss_all: 0.807914,
+ joint loss: 0.678341, loss_all: 0.706918,
+[epoch 262] loss_all: 2.330697
+train_ill length: 9252
+ joint loss: 0.901784, loss_all: 0.818530,
+ joint loss: 0.900919, loss_all: 0.818097,
+ joint loss: 0.655820, loss_all: 0.695548,
+[epoch 263] loss_all: 2.332175
+train_ill length: 9252
+ joint loss: 0.877030, loss_all: 0.805959,
+ joint loss: 0.881358, loss_all: 0.808123,
+ joint loss: 0.645833, loss_all: 0.690361,
+[epoch 264] loss_all: 2.304442
+[epoch 264] #links in candidate set: 924
+train_ill length: 9252
+ joint loss: 0.879066, loss_all: 0.806821,
+ joint loss: 0.882602, loss_all: 0.808589,
+ joint loss: 0.657536, loss_all: 0.696056,
+[epoch 265] loss_all: 2.311467
+train_ill length: 9252
+ joint loss: 0.863931, loss_all: 0.799119,
+ joint loss: 0.872264, loss_all: 0.803285,
+ joint loss: 0.644789, loss_all: 0.689548,
+[epoch 266] loss_all: 2.291953
+train_ill length: 9252
+ joint loss: 0.862060, loss_all: 0.798021,
+ joint loss: 0.874522, loss_all: 0.804253,
+ joint loss: 0.651749, loss_all: 0.692866,
+[epoch 267] loss_all: 2.295140
+train_ill length: 9252
+ joint loss: 0.847105, loss_all: 0.790389,
+ joint loss: 0.855470, loss_all: 0.794571,
+ joint loss: 0.635471, loss_all: 0.684572,
+[epoch 268] loss_all: 2.269531
+train_ill length: 9252
+ joint loss: 0.857356, loss_all: 0.795358,
+ joint loss: 0.850796, loss_all: 0.792078,
+ joint loss: 0.633574, loss_all: 0.683467,
+[epoch 269] loss_all: 2.270904
+[epoch 269] #links in candidate set: 888
+
+[epoch 269] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6546 0.852  0.9195], mr = 38.251, mrr = 0.725, time = 2.8538 s 
+r2l: acc of top [1, 10, 50] = [0.6586 0.8527 0.918 ], mr = 48.581, mrr = 0.727, time = 2.8541 s 
+
+train_ill length: 9252
+ joint loss: 0.842968, loss_all: 0.788025,
+ joint loss: 0.832227, loss_all: 0.782654,
+ joint loss: 0.616889, loss_all: 0.674985,
+[epoch 270] loss_all: 2.245665
+train_ill length: 9252
+ joint loss: 0.853490, loss_all: 0.793120,
+ joint loss: 0.832828, loss_all: 0.782789,
+ joint loss: 0.616854, loss_all: 0.674802,
+[epoch 271] loss_all: 2.250710
+train_ill length: 9252
+ joint loss: 0.834764, loss_all: 0.783629,
+ joint loss: 0.817141, loss_all: 0.774817,
+ joint loss: 0.612691, loss_all: 0.672592,
+[epoch 272] loss_all: 2.231039
+train_ill length: 9252
+ joint loss: 0.843351, loss_all: 0.787777,
+ joint loss: 0.814270, loss_all: 0.773236,
+ joint loss: 0.618591, loss_all: 0.675396,
+[epoch 273] loss_all: 2.236409
+train_ill length: 9252
+ joint loss: 0.817244, loss_all: 0.774574,
+ joint loss: 0.809794, loss_all: 0.770849,
+ joint loss: 0.597552, loss_all: 0.664728,
+[epoch 274] loss_all: 2.210151
+[epoch 274] #links in candidate set: 849
+train_ill length: 9252
+ joint loss: 0.815656, loss_all: 0.773617,
+ joint loss: 0.811857, loss_all: 0.771717,
+ joint loss: 0.607969, loss_all: 0.669773,
+[epoch 275] loss_all: 2.215107
+train_ill length: 9252
+ joint loss: 0.798702, loss_all: 0.764991,
+ joint loss: 0.803814, loss_all: 0.767547,
+ joint loss: 0.589999, loss_all: 0.660639,
+[epoch 276] loss_all: 2.193178
+train_ill length: 9252
+ joint loss: 0.809083, loss_all: 0.770035,
+ joint loss: 0.807928, loss_all: 0.769458,
+ joint loss: 0.586345, loss_all: 0.658666,
+[epoch 277] loss_all: 2.198159
+train_ill length: 9252
+ joint loss: 0.792070, loss_all: 0.761370,
+ joint loss: 0.775711, loss_all: 0.753191,
+ joint loss: 0.598221, loss_all: 0.664446,
+[epoch 278] loss_all: 2.179007
+train_ill length: 9252
+ joint loss: 0.805796, loss_all: 0.768085,
+ joint loss: 0.787263, loss_all: 0.758818,
+ joint loss: 0.584386, loss_all: 0.657379,
+[epoch 279] loss_all: 2.184282
+[epoch 279] #links in candidate set: 831
+
+[epoch 279] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6577 0.8539 0.9199], mr = 39.377, mrr = 0.727, time = 3.0067 s 
+r2l: acc of top [1, 10, 50] = [0.6614 0.8558 0.9187], mr = 49.501, mrr = 0.730, time = 3.0070 s 
+
+train_ill length: 9252
+ joint loss: 0.780536, loss_all: 0.755292,
+ joint loss: 0.780507, loss_all: 0.755277,
+ joint loss: 0.571957, loss_all: 0.651002,
+[epoch 280] loss_all: 2.161571
+train_ill length: 9252
+ joint loss: 0.787143, loss_all: 0.758470,
+ joint loss: 0.788657, loss_all: 0.759227,
+ joint loss: 0.565449, loss_all: 0.647623,
+[epoch 281] loss_all: 2.165321
+train_ill length: 9252
+ joint loss: 0.780466, loss_all: 0.754964,
+ joint loss: 0.761471, loss_all: 0.745467,
+ joint loss: 0.566703, loss_all: 0.648083,
+[epoch 282] loss_all: 2.148515
+train_ill length: 9252
+ joint loss: 0.772173, loss_all: 0.750714,
+ joint loss: 0.776788, loss_all: 0.753022,
+ joint loss: 0.570519, loss_all: 0.649887,
+[epoch 283] loss_all: 2.153623
+train_ill length: 9252
+ joint loss: 0.765355, loss_all: 0.747115,
+ joint loss: 0.752950, loss_all: 0.740912,
+ joint loss: 0.562909, loss_all: 0.645892,
+[epoch 284] loss_all: 2.133919
+[epoch 284] #links in candidate set: 802
+train_ill length: 9252
+ joint loss: 0.769900, loss_all: 0.749249,
+ joint loss: 0.756027, loss_all: 0.742313,
+ joint loss: 0.562437, loss_all: 0.645518,
+[epoch 285] loss_all: 2.137080
+train_ill length: 9252
+ joint loss: 0.759236, loss_all: 0.743752,
+ joint loss: 0.740594, loss_all: 0.734431,
+ joint loss: 0.548739, loss_all: 0.638504,
+[epoch 286] loss_all: 2.116687
+train_ill length: 9252
+ joint loss: 0.759961, loss_all: 0.743970,
+ joint loss: 0.755286, loss_all: 0.741633,
+ joint loss: 0.547095, loss_all: 0.637537,
+[epoch 287] loss_all: 2.123141
+train_ill length: 9252
+ joint loss: 0.749148, loss_all: 0.738364,
+ joint loss: 0.741840, loss_all: 0.734711,
+ joint loss: 0.537695, loss_all: 0.632638,
+[epoch 288] loss_all: 2.105713
+train_ill length: 9252
+ joint loss: 0.740155, loss_all: 0.733778,
+ joint loss: 0.739311, loss_all: 0.733356,
+ joint loss: 0.553122, loss_all: 0.640262,
+[epoch 289] loss_all: 2.107397
+[epoch 289] #links in candidate set: 780
+
+[epoch 289] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6611 0.8542 0.9199], mr = 40.704, mrr = 0.730, time = 2.8750 s 
+r2l: acc of top [1, 10, 50] = [0.6649 0.8568 0.9189], mr = 50.513, mrr = 0.733, time = 2.8753 s 
+
+train_ill length: 9252
+ joint loss: 0.731413, loss_all: 0.729221,
+ joint loss: 0.738358, loss_all: 0.732693,
+ joint loss: 0.525835, loss_all: 0.626432,
+[epoch 290] loss_all: 2.088346
+train_ill length: 9252
+ joint loss: 0.739833, loss_all: 0.733325,
+ joint loss: 0.732684, loss_all: 0.729750,
+ joint loss: 0.539652, loss_all: 0.633234,
+[epoch 291] loss_all: 2.096309
+train_ill length: 9252
+ joint loss: 0.719787, loss_all: 0.723111,
+ joint loss: 0.725852, loss_all: 0.726143,
+ joint loss: 0.527351, loss_all: 0.626893,
+[epoch 292] loss_all: 2.076148
+train_ill length: 9252
+ joint loss: 0.714567, loss_all: 0.720387,
+ joint loss: 0.734621, loss_all: 0.730414,
+ joint loss: 0.536545, loss_all: 0.631376,
+[epoch 293] loss_all: 2.082178
+train_ill length: 9252
+ joint loss: 0.716835, loss_all: 0.721368,
+ joint loss: 0.709841, loss_all: 0.717871,
+ joint loss: 0.522650, loss_all: 0.624275,
+[epoch 294] loss_all: 2.063514
+[epoch 294] #links in candidate set: 756
+train_ill length: 9252
+ joint loss: 0.711154, loss_all: 0.718346,
+ joint loss: 0.720361, loss_all: 0.722950,
+ joint loss: 0.530687, loss_all: 0.628112,
+[epoch 295] loss_all: 2.069407
+train_ill length: 9252
+ joint loss: 0.706604, loss_all: 0.715901,
+ joint loss: 0.709603, loss_all: 0.717400,
+ joint loss: 0.515792, loss_all: 0.620495,
+[epoch 296] loss_all: 2.053796
+train_ill length: 9252
+ joint loss: 0.707354, loss_all: 0.716132,
+ joint loss: 0.711864, loss_all: 0.718387,
+ joint loss: 0.516078, loss_all: 0.620494,
+[epoch 297] loss_all: 2.055014
+train_ill length: 9252
+ joint loss: 0.697964, loss_all: 0.711303,
+ joint loss: 0.699343, loss_all: 0.711992,
+ joint loss: 0.502412, loss_all: 0.613527,
+[epoch 298] loss_all: 2.036822
+train_ill length: 9252
+ joint loss: 0.707593, loss_all: 0.715985,
+ joint loss: 0.702508, loss_all: 0.713443,
+ joint loss: 0.512092, loss_all: 0.618235,
+[epoch 299] loss_all: 2.047663
+[epoch 299] #links in candidate set: 740
+
+#new_links_elect: 740
+train_ill.shape: (9992, 2)
+#true_links: 411
+true link ratio: 55.5%
+#entity not in train set: 4959 (left) 2850 (right)
+
+[epoch 299] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6635 0.8551 0.9203], mr = 42.023, mrr = 0.731, time = 2.8647 s 
+r2l: acc of top [1, 10, 50] = [0.668  0.8575 0.9195], mr = 51.556, mrr = 0.735, time = 2.8650 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 9992
+ joint loss: 0.809813, loss_all: 0.766953,
+ joint loss: 0.817555, loss_all: 0.770824,
+ joint loss: 0.746234, loss_all: 0.735164,
+[epoch 300] loss_all: 2.272940
+train_ill length: 9992
+ joint loss: 0.826566, loss_all: 0.775134,
+ joint loss: 0.813115, loss_all: 0.768408,
+ joint loss: 0.731929, loss_all: 0.727815,
+[epoch 301] loss_all: 2.271358
+train_ill length: 9992
+ joint loss: 0.813278, loss_all: 0.768414,
+ joint loss: 0.790838, loss_all: 0.757194,
+ joint loss: 0.726177, loss_all: 0.724864,
+[epoch 302] loss_all: 2.250471
+train_ill length: 9992
+ joint loss: 0.790805, loss_all: 0.756994,
+ joint loss: 0.798985, loss_all: 0.761084,
+ joint loss: 0.736412, loss_all: 0.729797,
+[epoch 303] loss_all: 2.247875
+train_ill length: 9992
+ joint loss: 0.790918, loss_all: 0.756861,
+ joint loss: 0.793214, loss_all: 0.758009,
+ joint loss: 0.706705, loss_all: 0.714755,
+[epoch 304] loss_all: 2.229626
+[epoch 304] #links in candidate set: 753
+train_ill length: 9992
+ joint loss: 0.799396, loss_all: 0.760965,
+ joint loss: 0.772974, loss_all: 0.747754,
+ joint loss: 0.716692, loss_all: 0.719613,
+[epoch 305] loss_all: 2.228333
+train_ill length: 9992
+ joint loss: 0.767664, loss_all: 0.744968,
+ joint loss: 0.778160, loss_all: 0.750216,
+ joint loss: 0.708345, loss_all: 0.715308,
+[epoch 306] loss_all: 2.210491
+train_ill length: 9992
+ joint loss: 0.773090, loss_all: 0.747490,
+ joint loss: 0.784906, loss_all: 0.753399,
+ joint loss: 0.700008, loss_all: 0.710950,
+[epoch 307] loss_all: 2.211839
+train_ill length: 9992
+ joint loss: 0.761660, loss_all: 0.741628,
+ joint loss: 0.771565, loss_all: 0.746580,
+ joint loss: 0.688921, loss_all: 0.705258,
+[epoch 308] loss_all: 2.193466
+train_ill length: 9992
+ joint loss: 0.761868, loss_all: 0.741596,
+ joint loss: 0.768115, loss_all: 0.744720,
+ joint loss: 0.695285, loss_all: 0.708305,
+[epoch 309] loss_all: 2.194621
+[epoch 309] #links in candidate set: 657
+
+[epoch 309] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6677 0.8566 0.921 ], mr = 42.353, mrr = 0.735, time = 2.9430 s 
+r2l: acc of top [1, 10, 50] = [0.6711 0.8591 0.9203], mr = 51.616, mrr = 0.738, time = 2.9433 s 
+
+train_ill length: 9992
+ joint loss: 0.766188, loss_all: 0.743605,
+ joint loss: 0.752903, loss_all: 0.736963,
+ joint loss: 0.665705, loss_all: 0.693364,
+[epoch 310] loss_all: 2.173932
+train_ill length: 9992
+ joint loss: 0.760534, loss_all: 0.740639,
+ joint loss: 0.759261, loss_all: 0.740003,
+ joint loss: 0.673477, loss_all: 0.697111,
+[epoch 311] loss_all: 2.177752
+train_ill length: 9992
+ joint loss: 0.744934, loss_all: 0.732655,
+ joint loss: 0.753771, loss_all: 0.737073,
+ joint loss: 0.670475, loss_all: 0.695426,
+[epoch 312] loss_all: 2.165154
+train_ill length: 9992
+ joint loss: 0.743329, loss_all: 0.731724,
+ joint loss: 0.743328, loss_all: 0.731724,
+ joint loss: 0.676991, loss_all: 0.698555,
+[epoch 313] loss_all: 2.162004
+train_ill length: 9992
+ joint loss: 0.737785, loss_all: 0.728756,
+ joint loss: 0.728310, loss_all: 0.724019,
+ joint loss: 0.662311, loss_all: 0.691019,
+[epoch 314] loss_all: 2.143794
+[epoch 314] #links in candidate set: 631
+train_ill length: 9992
+ joint loss: 0.743515, loss_all: 0.731512,
+ joint loss: 0.735953, loss_all: 0.727732,
+ joint loss: 0.655312, loss_all: 0.687411,
+[epoch 315] loss_all: 2.146655
+train_ill length: 9992
+ joint loss: 0.725970, loss_all: 0.722588,
+ joint loss: 0.730441, loss_all: 0.724823,
+ joint loss: 0.651884, loss_all: 0.685545,
+[epoch 316] loss_all: 2.132956
+train_ill length: 9992
+ joint loss: 0.722385, loss_all: 0.720658,
+ joint loss: 0.735527, loss_all: 0.727228,
+ joint loss: 0.656902, loss_all: 0.687916,
+[epoch 317] loss_all: 2.135802
+train_ill length: 9992
+ joint loss: 0.716115, loss_all: 0.717359,
+ joint loss: 0.714269, loss_all: 0.716436,
+ joint loss: 0.648551, loss_all: 0.683577,
+[epoch 318] loss_all: 2.117373
+train_ill length: 9992
+ joint loss: 0.728912, loss_all: 0.723575,
+ joint loss: 0.708823, loss_all: 0.713530,
+ joint loss: 0.644978, loss_all: 0.681608,
+[epoch 319] loss_all: 2.118712
+[epoch 319] #links in candidate set: 610
+
+[epoch 319] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.671  0.8576 0.9215], mr = 43.285, mrr = 0.738, time = 2.8567 s 
+r2l: acc of top [1, 10, 50] = [0.6734 0.8604 0.921 ], mr = 52.202, mrr = 0.739, time = 2.8570 s 
+
+train_ill length: 9992
+ joint loss: 0.721024, loss_all: 0.719466,
+ joint loss: 0.701760, loss_all: 0.709833,
+ joint loss: 0.629537, loss_all: 0.673722,
+[epoch 320] loss_all: 2.103021
+train_ill length: 9992
+ joint loss: 0.704024, loss_all: 0.710814,
+ joint loss: 0.710377, loss_all: 0.713991,
+ joint loss: 0.642142, loss_all: 0.679873,
+[epoch 321] loss_all: 2.104679
+train_ill length: 9992
+ joint loss: 0.696128, loss_all: 0.706714,
+ joint loss: 0.711503, loss_all: 0.714401,
+ joint loss: 0.623749, loss_all: 0.670524,
+[epoch 322] loss_all: 2.091639
+train_ill length: 9992
+ joint loss: 0.687382, loss_all: 0.702209,
+ joint loss: 0.707586, loss_all: 0.712311,
+ joint loss: 0.639259, loss_all: 0.678148,
+[epoch 323] loss_all: 2.092668
+train_ill length: 9992
+ joint loss: 0.688377, loss_all: 0.702526,
+ joint loss: 0.692570, loss_all: 0.704623,
+ joint loss: 0.627970, loss_all: 0.672323,
+[epoch 324] loss_all: 2.079472
+[epoch 324] #links in candidate set: 594
+train_ill length: 9992
+ joint loss: 0.696257, loss_all: 0.706310,
+ joint loss: 0.687070, loss_all: 0.701717,
+ joint loss: 0.630293, loss_all: 0.673328,
+[epoch 325] loss_all: 2.081355
+train_ill length: 9992
+ joint loss: 0.683011, loss_all: 0.699582,
+ joint loss: 0.686630, loss_all: 0.701391,
+ joint loss: 0.610911, loss_all: 0.663531,
+[epoch 326] loss_all: 2.064504
+train_ill length: 9992
+ joint loss: 0.682185, loss_all: 0.699011,
+ joint loss: 0.690024, loss_all: 0.702930,
+ joint loss: 0.619205, loss_all: 0.667521,
+[epoch 327] loss_all: 2.069461
+train_ill length: 9992
+ joint loss: 0.690583, loss_all: 0.703037,
+ joint loss: 0.664621, loss_all: 0.690056,
+ joint loss: 0.605756, loss_all: 0.660624,
+[epoch 328] loss_all: 2.053718
+train_ill length: 9992
+ joint loss: 0.680753, loss_all: 0.697999,
+ joint loss: 0.681715, loss_all: 0.698480,
+ joint loss: 0.601680, loss_all: 0.658463,
+[epoch 329] loss_all: 2.054942
+[epoch 329] #links in candidate set: 583
+
+[epoch 329] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6728 0.8582 0.9213], mr = 44.450, mrr = 0.739, time = 2.8595 s 
+r2l: acc of top [1, 10, 50] = [0.675  0.861  0.9207], mr = 52.986, mrr = 0.741, time = 2.8598 s 
+
+train_ill length: 9992
+ joint loss: 0.665269, loss_all: 0.690072,
+ joint loss: 0.672328, loss_all: 0.693602,
+ joint loss: 0.599662, loss_all: 0.657269,
+[epoch 330] loss_all: 2.040943
+train_ill length: 9992
+ joint loss: 0.666940, loss_all: 0.690750,
+ joint loss: 0.672655, loss_all: 0.693608,
+ joint loss: 0.604866, loss_all: 0.659713,
+[epoch 331] loss_all: 2.044071
+train_ill length: 9992
+ joint loss: 0.663913, loss_all: 0.689067,
+ joint loss: 0.666984, loss_all: 0.690602,
+ joint loss: 0.586936, loss_all: 0.650578,
+[epoch 332] loss_all: 2.030247
+train_ill length: 9992
+ joint loss: 0.661863, loss_all: 0.687911,
+ joint loss: 0.663368, loss_all: 0.688664,
+ joint loss: 0.601529, loss_all: 0.657744,
+[epoch 333] loss_all: 2.034320
+train_ill length: 9992
+ joint loss: 0.656693, loss_all: 0.685192,
+ joint loss: 0.660888, loss_all: 0.687289,
+ joint loss: 0.583942, loss_all: 0.648816,
+[epoch 334] loss_all: 2.021297
+[epoch 334] #links in candidate set: 564
+train_ill length: 9992
+ joint loss: 0.644488, loss_all: 0.678951,
+ joint loss: 0.659870, loss_all: 0.686642,
+ joint loss: 0.600305, loss_all: 0.656860,
+[epoch 335] loss_all: 2.022454
+train_ill length: 9992
+ joint loss: 0.649056, loss_all: 0.681052,
+ joint loss: 0.647874, loss_all: 0.680461,
+ joint loss: 0.578018, loss_all: 0.645533,
+[epoch 336] loss_all: 2.007046
+train_ill length: 9992
+ joint loss: 0.651774, loss_all: 0.682283,
+ joint loss: 0.658012, loss_all: 0.685402,
+ joint loss: 0.577440, loss_all: 0.645116,
+[epoch 337] loss_all: 2.012801
+train_ill length: 9992
+ joint loss: 0.642719, loss_all: 0.677585,
+ joint loss: 0.645301, loss_all: 0.678876,
+ joint loss: 0.571162, loss_all: 0.641806,
+[epoch 338] loss_all: 1.998267
+train_ill length: 9992
+ joint loss: 0.643520, loss_all: 0.677853,
+ joint loss: 0.641957, loss_all: 0.677071,
+ joint loss: 0.576189, loss_all: 0.644187,
+[epoch 339] loss_all: 1.999112
+[epoch 339] #links in candidate set: 554
+
+[epoch 339] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.674  0.8585 0.9209], mr = 45.703, mrr = 0.740, time = 3.0031 s 
+r2l: acc of top [1, 10, 50] = [0.6757 0.8613 0.9203], mr = 54.038, mrr = 0.741, time = 3.0034 s 
+
+train_ill length: 9992
+ joint loss: 0.637151, loss_all: 0.674475,
+ joint loss: 0.630402, loss_all: 0.671100,
+ joint loss: 0.573329, loss_all: 0.642564,
+[epoch 340] loss_all: 1.988139
+train_ill length: 9992
+ joint loss: 0.635413, loss_all: 0.673481,
+ joint loss: 0.642841, loss_all: 0.677195,
+ joint loss: 0.567305, loss_all: 0.639427,
+[epoch 341] loss_all: 1.990104
+train_ill length: 9992
+ joint loss: 0.627512, loss_all: 0.669398,
+ joint loss: 0.630951, loss_all: 0.671118,
+ joint loss: 0.562503, loss_all: 0.636894,
+[epoch 342] loss_all: 1.977410
+train_ill length: 9992
+ joint loss: 0.625644, loss_all: 0.668269,
+ joint loss: 0.634104, loss_all: 0.672499,
+ joint loss: 0.570278, loss_all: 0.640586,
+[epoch 343] loss_all: 1.981353
+train_ill length: 9992
+ joint loss: 0.625819, loss_all: 0.668256,
+ joint loss: 0.621013, loss_all: 0.665853,
+ joint loss: 0.557026, loss_all: 0.633860,
+[epoch 344] loss_all: 1.967969
+[epoch 344] #links in candidate set: 543
+train_ill length: 9992
+ joint loss: 0.628564, loss_all: 0.669414,
+ joint loss: 0.625383, loss_all: 0.667824,
+ joint loss: 0.559054, loss_all: 0.634660,
+[epoch 345] loss_all: 1.971898
+train_ill length: 9992
+ joint loss: 0.620384, loss_all: 0.665233,
+ joint loss: 0.620229, loss_all: 0.665155,
+ joint loss: 0.549744, loss_all: 0.629913,
+[epoch 346] loss_all: 1.960301
+train_ill length: 9992
+ joint loss: 0.623476, loss_all: 0.666598,
+ joint loss: 0.623362, loss_all: 0.666541,
+ joint loss: 0.550267, loss_all: 0.629994,
+[epoch 347] loss_all: 1.963134
+train_ill length: 9992
+ joint loss: 0.613788, loss_all: 0.661611,
+ joint loss: 0.618164, loss_all: 0.663799,
+ joint loss: 0.546139, loss_all: 0.627787,
+[epoch 348] loss_all: 1.953198
+train_ill length: 9992
+ joint loss: 0.616000, loss_all: 0.662552,
+ joint loss: 0.616325, loss_all: 0.662715,
+ joint loss: 0.548109, loss_all: 0.628607,
+[epoch 349] loss_all: 1.953873
+[epoch 349] #links in candidate set: 541
+
+#new_links_elect: 541
+train_ill.shape: (10533, 2)
+#true_links: 276
+true link ratio: 51.0%
+#entity not in train set: 4418 (left) 2309 (right)
+
+[epoch 349] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.674  0.859  0.9204], mr = 47.060, mrr = 0.740, time = 2.9279 s 
+r2l: acc of top [1, 10, 50] = [0.676  0.8611 0.921 ], mr = 55.037, mrr = 0.742, time = 2.9282 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 10533
+ joint loss: 0.709355, loss_all: 0.709079,
+ joint loss: 0.718602, loss_all: 0.713703,
+ joint loss: 0.706759, loss_all: 0.707781,
+ joint loss: 0.011694, loss_all: 0.360249,
+[epoch 350] loss_all: 2.490813
+train_ill length: 10533
+ joint loss: 0.699731, loss_all: 0.704155,
+ joint loss: 0.711261, loss_all: 0.709920,
+ joint loss: 0.718025, loss_all: 0.713302,
+ joint loss: 0.038595, loss_all: 0.373587,
+[epoch 351] loss_all: 2.500963
+train_ill length: 10533
+ joint loss: 0.705855, loss_all: 0.707025,
+ joint loss: 0.700698, loss_all: 0.704446,
+ joint loss: 0.691669, loss_all: 0.699932,
+ joint loss: 0.016231, loss_all: 0.362213,
+[epoch 352] loss_all: 2.473616
+train_ill length: 10533
+ joint loss: 0.688279, loss_all: 0.698053,
+ joint loss: 0.703583, loss_all: 0.705705,
+ joint loss: 0.707007, loss_all: 0.707417,
+ joint loss: 0.005847, loss_all: 0.356837,
+[epoch 353] loss_all: 2.468012
+train_ill length: 10533
+ joint loss: 0.686945, loss_all: 0.697290,
+ joint loss: 0.701551, loss_all: 0.704593,
+ joint loss: 0.677308, loss_all: 0.692471,
+ joint loss: 0.009234, loss_all: 0.358434,
+[epoch 354] loss_all: 2.452788
+[epoch 354] #links in candidate set: 612
+train_ill length: 10533
+ joint loss: 0.693144, loss_all: 0.700233,
+ joint loss: 0.679599, loss_all: 0.693461,
+ joint loss: 0.697502, loss_all: 0.702413,
+ joint loss: 0.009738, loss_all: 0.358531,
+[epoch 355] loss_all: 2.454638
+train_ill length: 10533
+ joint loss: 0.673649, loss_all: 0.690293,
+ joint loss: 0.689405, loss_all: 0.698171,
+ joint loss: 0.676682, loss_all: 0.691809,
+ joint loss: 0.015608, loss_all: 0.361273,
+[epoch 356] loss_all: 2.441546
+train_ill length: 10533
+ joint loss: 0.673366, loss_all: 0.689991,
+ joint loss: 0.681795, loss_all: 0.694206,
+ joint loss: 0.688277, loss_all: 0.697447,
+ joint loss: 0.008684, loss_all: 0.357650,
+[epoch 357] loss_all: 2.439293
+train_ill length: 10533
+ joint loss: 0.679516, loss_all: 0.692946,
+ joint loss: 0.661418, loss_all: 0.683897,
+ joint loss: 0.673168, loss_all: 0.689772,
+ joint loss: 0.007558, loss_all: 0.356967,
+[epoch 358] loss_all: 2.423582
+train_ill length: 10533
+ joint loss: 0.684232, loss_all: 0.695129,
+ joint loss: 0.656945, loss_all: 0.681486,
+ joint loss: 0.671552, loss_all: 0.688789,
+ joint loss: 0.012143, loss_all: 0.359085,
+[epoch 359] loss_all: 2.424488
+[epoch 359] #links in candidate set: 539
+
+[epoch 359] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6761 0.8586 0.9211], mr = 47.634, mrr = 0.741, time = 3.1345 s 
+r2l: acc of top [1, 10, 50] = [0.6775 0.8617 0.9215], mr = 55.128, mrr = 0.743, time = 3.1348 s 
+
+train_ill length: 10533
+ joint loss: 0.659106, loss_all: 0.682391,
+ joint loss: 0.662073, loss_all: 0.683875,
+ joint loss: 0.665763, loss_all: 0.685719,
+ joint loss: 0.010814, loss_all: 0.358245,
+[epoch 360] loss_all: 2.410231
+train_ill length: 10533
+ joint loss: 0.655776, loss_all: 0.680619,
+ joint loss: 0.672513, loss_all: 0.688987,
+ joint loss: 0.666580, loss_all: 0.686021,
+ joint loss: 0.008979, loss_all: 0.357220,
+[epoch 361] loss_all: 2.412847
+train_ill length: 10533
+ joint loss: 0.660932, loss_all: 0.682988,
+ joint loss: 0.650733, loss_all: 0.677889,
+ joint loss: 0.660213, loss_all: 0.682629,
+ joint loss: 0.006898, loss_all: 0.355971,
+[epoch 362] loss_all: 2.399477
+train_ill length: 10533
+ joint loss: 0.662220, loss_all: 0.683539,
+ joint loss: 0.660711, loss_all: 0.682785,
+ joint loss: 0.648670, loss_all: 0.676764,
+ joint loss: 0.012922, loss_all: 0.358890,
+[epoch 363] loss_all: 2.401978
+train_ill length: 10533
+ joint loss: 0.644210, loss_all: 0.674388,
+ joint loss: 0.653274, loss_all: 0.678920,
+ joint loss: 0.652592, loss_all: 0.678579,
+ joint loss: 0.007292, loss_all: 0.355929,
+[epoch 364] loss_all: 2.387817
+[epoch 364] #links in candidate set: 521
+train_ill length: 10533
+ joint loss: 0.646100, loss_all: 0.675171,
+ joint loss: 0.653810, loss_all: 0.679026,
+ joint loss: 0.650464, loss_all: 0.677353,
+ joint loss: 0.007024, loss_all: 0.355633,
+[epoch 365] loss_all: 2.387183
+train_ill length: 10533
+ joint loss: 0.635635, loss_all: 0.669776,
+ joint loss: 0.637762, loss_all: 0.670839,
+ joint loss: 0.651660, loss_all: 0.677788,
+ joint loss: 0.007188, loss_all: 0.355552,
+[epoch 366] loss_all: 2.373956
+train_ill length: 10533
+ joint loss: 0.629044, loss_all: 0.666342,
+ joint loss: 0.650411, loss_all: 0.677026,
+ joint loss: 0.655098, loss_all: 0.679370,
+ joint loss: 0.012739, loss_all: 0.358190,
+[epoch 367] loss_all: 2.380929
+train_ill length: 10533
+ joint loss: 0.628032, loss_all: 0.665673,
+ joint loss: 0.648992, loss_all: 0.676154,
+ joint loss: 0.636928, loss_all: 0.670122,
+ joint loss: 0.006589, loss_all: 0.354952,
+[epoch 368] loss_all: 2.366901
+train_ill length: 10533
+ joint loss: 0.643184, loss_all: 0.673039,
+ joint loss: 0.630808, loss_all: 0.666851,
+ joint loss: 0.639969, loss_all: 0.671432,
+ joint loss: 0.009061, loss_all: 0.355978,
+[epoch 369] loss_all: 2.367299
+[epoch 369] #links in candidate set: 500
+
+[epoch 369] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.677  0.8597 0.9212], mr = 48.824, mrr = 0.742, time = 3.0626 s 
+r2l: acc of top [1, 10, 50] = [0.6795 0.8611 0.9211], mr = 56.000, mrr = 0.744, time = 3.0629 s 
+
+train_ill length: 10533
+ joint loss: 0.623994, loss_all: 0.663384,
+ joint loss: 0.625910, loss_all: 0.664342,
+ joint loss: 0.641228, loss_all: 0.672001,
+ joint loss: 0.009961, loss_all: 0.356368,
+[epoch 370] loss_all: 2.356095
+train_ill length: 10533
+ joint loss: 0.626442, loss_all: 0.664379,
+ joint loss: 0.625367, loss_all: 0.663841,
+ joint loss: 0.638668, loss_all: 0.670492,
+ joint loss: 0.013620, loss_all: 0.357968,
+[epoch 371] loss_all: 2.356680
+train_ill length: 10533
+ joint loss: 0.615901, loss_all: 0.658969,
+ joint loss: 0.621761, loss_all: 0.661899,
+ joint loss: 0.629181, loss_all: 0.665609,
+ joint loss: 0.010508, loss_all: 0.356273,
+[epoch 372] loss_all: 2.342750
+train_ill length: 10533
+ joint loss: 0.618417, loss_all: 0.660049,
+ joint loss: 0.627800, loss_all: 0.664741,
+ joint loss: 0.627422, loss_all: 0.664552,
+ joint loss: 0.005806, loss_all: 0.353744,
+[epoch 373] loss_all: 2.343087
+train_ill length: 10533
+ joint loss: 0.626272, loss_all: 0.663844,
+ joint loss: 0.615723, loss_all: 0.658570,
+ joint loss: 0.609430, loss_all: 0.655423,
+ joint loss: 0.010511, loss_all: 0.355964,
+[epoch 374] loss_all: 2.333801
+[epoch 374] #links in candidate set: 488
+train_ill length: 10533
+ joint loss: 0.616853, loss_all: 0.658975,
+ joint loss: 0.612611, loss_all: 0.656854,
+ joint loss: 0.623840, loss_all: 0.662469,
+ joint loss: 0.004665, loss_all: 0.352882,
+[epoch 375] loss_all: 2.331181
+train_ill length: 10533
+ joint loss: 0.610016, loss_all: 0.655411,
+ joint loss: 0.616455, loss_all: 0.658630,
+ joint loss: 0.607464, loss_all: 0.654135,
+ joint loss: 0.011118, loss_all: 0.355962,
+[epoch 376] loss_all: 2.324137
+train_ill length: 10533
+ joint loss: 0.612320, loss_all: 0.656443,
+ joint loss: 0.618009, loss_all: 0.659288,
+ joint loss: 0.604784, loss_all: 0.652675,
+ joint loss: 0.007075, loss_all: 0.353821,
+[epoch 377] loss_all: 2.322227
+train_ill length: 10533
+ joint loss: 0.606124, loss_all: 0.653197,
+ joint loss: 0.597386, loss_all: 0.648828,
+ joint loss: 0.611037, loss_all: 0.655654,
+ joint loss: 0.017523, loss_all: 0.358897,
+[epoch 378] loss_all: 2.316576
+train_ill length: 10533
+ joint loss: 0.607480, loss_all: 0.653645,
+ joint loss: 0.606984, loss_all: 0.653397,
+ joint loss: 0.600101, loss_all: 0.649955,
+ joint loss: 0.007393, loss_all: 0.353601,
+[epoch 379] loss_all: 2.310598
+[epoch 379] #links in candidate set: 479
+
+[epoch 379] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.678  0.8604 0.92  ], mr = 50.387, mrr = 0.743, time = 2.9514 s 
+r2l: acc of top [1, 10, 50] = [0.6801 0.8619 0.9211], mr = 57.023, mrr = 0.745, time = 2.9517 s 
+
+train_ill length: 10533
+ joint loss: 0.604023, loss_all: 0.651814,
+ joint loss: 0.602979, loss_all: 0.651292,
+ joint loss: 0.594106, loss_all: 0.646856,
+ joint loss: 0.007592, loss_all: 0.353598,
+[epoch 380] loss_all: 2.303560
+train_ill length: 10533
+ joint loss: 0.593319, loss_all: 0.646316,
+ joint loss: 0.600722, loss_all: 0.650017,
+ joint loss: 0.603385, loss_all: 0.651349,
+ joint loss: 0.007679, loss_all: 0.353496,
+[epoch 381] loss_all: 2.301179
+train_ill length: 10533
+ joint loss: 0.595879, loss_all: 0.647441,
+ joint loss: 0.591719, loss_all: 0.645361,
+ joint loss: 0.597914, loss_all: 0.648459,
+ joint loss: 0.004751, loss_all: 0.351877,
+[epoch 382] loss_all: 2.293139
+train_ill length: 10533
+ joint loss: 0.598519, loss_all: 0.648618,
+ joint loss: 0.588577, loss_all: 0.643646,
+ joint loss: 0.598074, loss_all: 0.648395,
+ joint loss: 0.004611, loss_all: 0.351663,
+[epoch 383] loss_all: 2.292323
+train_ill length: 10533
+ joint loss: 0.590886, loss_all: 0.644633,
+ joint loss: 0.580743, loss_all: 0.639562,
+ joint loss: 0.594233, loss_all: 0.646307,
+ joint loss: 0.005981, loss_all: 0.352181,
+[epoch 384] loss_all: 2.282683
+[epoch 384] #links in candidate set: 467
+train_ill length: 10533
+ joint loss: 0.585834, loss_all: 0.641940,
+ joint loss: 0.594437, loss_all: 0.646242,
+ joint loss: 0.584105, loss_all: 0.641076,
+ joint loss: 0.020972, loss_all: 0.359509,
+[epoch 385] loss_all: 2.288768
+train_ill length: 10533
+ joint loss: 0.578914, loss_all: 0.638333,
+ joint loss: 0.584871, loss_all: 0.641311,
+ joint loss: 0.590454, loss_all: 0.644103,
+ joint loss: 0.006057, loss_all: 0.351904,
+[epoch 386] loss_all: 2.275651
+train_ill length: 10533
+ joint loss: 0.586112, loss_all: 0.641764,
+ joint loss: 0.590516, loss_all: 0.643966,
+ joint loss: 0.582251, loss_all: 0.639834,
+ joint loss: 0.010937, loss_all: 0.354177,
+[epoch 387] loss_all: 2.279742
+train_ill length: 10533
+ joint loss: 0.580351, loss_all: 0.638677,
+ joint loss: 0.579039, loss_all: 0.638021,
+ joint loss: 0.577689, loss_all: 0.637346,
+ joint loss: 0.005744, loss_all: 0.351373,
+[epoch 388] loss_all: 2.265416
+train_ill length: 10533
+ joint loss: 0.577789, loss_all: 0.637280,
+ joint loss: 0.585553, loss_all: 0.641162,
+ joint loss: 0.582974, loss_all: 0.639872,
+ joint loss: 0.004705, loss_all: 0.350737,
+[epoch 389] loss_all: 2.269051
+[epoch 389] #links in candidate set: 460
+
+[epoch 389] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6778 0.8596 0.9193], mr = 51.857, mrr = 0.743, time = 3.0096 s 
+r2l: acc of top [1, 10, 50] = [0.6799 0.8618 0.9207], mr = 58.157, mrr = 0.744, time = 3.0098 s 
+
+train_ill length: 10533
+ joint loss: 0.573544, loss_all: 0.635059,
+ joint loss: 0.575926, loss_all: 0.636250,
+ joint loss: 0.578525, loss_all: 0.637550,
+ joint loss: 0.006672, loss_all: 0.351623,
+[epoch 390] loss_all: 2.260483
+train_ill length: 10533
+ joint loss: 0.574551, loss_all: 0.635349,
+ joint loss: 0.576949, loss_all: 0.636548,
+ joint loss: 0.575379, loss_all: 0.635763,
+ joint loss: 0.007594, loss_all: 0.351871,
+[epoch 391] loss_all: 2.259531
+train_ill length: 10533
+ joint loss: 0.578773, loss_all: 0.637291,
+ joint loss: 0.565081, loss_all: 0.630445,
+ joint loss: 0.570454, loss_all: 0.633132,
+ joint loss: 0.004949, loss_all: 0.350379,
+[epoch 392] loss_all: 2.251247
+train_ill length: 10533
+ joint loss: 0.572263, loss_all: 0.633945,
+ joint loss: 0.570915, loss_all: 0.633270,
+ joint loss: 0.573302, loss_all: 0.634464,
+ joint loss: 0.007196, loss_all: 0.351411,
+[epoch 393] loss_all: 2.253090
+train_ill length: 10533
+ joint loss: 0.564150, loss_all: 0.629687,
+ joint loss: 0.566486, loss_all: 0.630855,
+ joint loss: 0.568208, loss_all: 0.631716,
+ joint loss: 0.003918, loss_all: 0.349571,
+[epoch 394] loss_all: 2.241829
+[epoch 394] #links in candidate set: 453
+train_ill length: 10533
+ joint loss: 0.563981, loss_all: 0.629463,
+ joint loss: 0.566480, loss_all: 0.630712,
+ joint loss: 0.570594, loss_all: 0.632769,
+ joint loss: 0.006666, loss_all: 0.350805,
+[epoch 395] loss_all: 2.243748
+train_ill length: 10533
+ joint loss: 0.563625, loss_all: 0.629137,
+ joint loss: 0.557353, loss_all: 0.626002,
+ joint loss: 0.562427, loss_all: 0.628538,
+ joint loss: 0.015327, loss_all: 0.354989,
+[epoch 396] loss_all: 2.238666
+train_ill length: 10533
+ joint loss: 0.569359, loss_all: 0.631824,
+ joint loss: 0.553569, loss_all: 0.623929,
+ joint loss: 0.561785, loss_all: 0.628037,
+ joint loss: 0.007039, loss_all: 0.350664,
+[epoch 397] loss_all: 2.234453
+train_ill length: 10533
+ joint loss: 0.555174, loss_all: 0.624583,
+ joint loss: 0.554712, loss_all: 0.624351,
+ joint loss: 0.561431, loss_all: 0.627711,
+ joint loss: 0.006348, loss_all: 0.350170,
+[epoch 398] loss_all: 2.226815
+train_ill length: 10533
+ joint loss: 0.563274, loss_all: 0.628476,
+ joint loss: 0.557303, loss_all: 0.625491,
+ joint loss: 0.554834, loss_all: 0.624256,
+ joint loss: 0.007879, loss_all: 0.350779,
+[epoch 399] loss_all: 2.229002
+[epoch 399] #links in candidate set: 449
+
+#new_links_elect: 449
+train_ill.shape: (10982, 2)
+#true_links: 194
+true link ratio: 43.2%
+#entity not in train set: 3969 (left) 1860 (right)
+
+[epoch 399] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6781 0.8591 0.9189], mr = 53.403, mrr = 0.743, time = 2.9152 s 
+r2l: acc of top [1, 10, 50] = [0.6795 0.8603 0.9203], mr = 59.242, mrr = 0.744, time = 2.9155 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 10982
+ joint loss: 0.643290, loss_all: 0.668333,
+ joint loss: 0.650575, loss_all: 0.671975,
+ joint loss: 0.651649, loss_all: 0.672512,
+ joint loss: 0.149024, loss_all: 0.421200,
+[epoch 400] loss_all: 2.434020
+train_ill length: 10982
+ joint loss: 0.641713, loss_all: 0.667422,
+ joint loss: 0.645539, loss_all: 0.669336,
+ joint loss: 0.660934, loss_all: 0.677033,
+ joint loss: 0.125631, loss_all: 0.409381,
+[epoch 401] loss_all: 2.423172
+train_ill length: 10982
+ joint loss: 0.643171, loss_all: 0.667958,
+ joint loss: 0.644207, loss_all: 0.668476,
+ joint loss: 0.630925, loss_all: 0.661835,
+ joint loss: 0.138889, loss_all: 0.415817,
+[epoch 402] loss_all: 2.414086
+train_ill length: 10982
+ joint loss: 0.642896, loss_all: 0.667708,
+ joint loss: 0.632463, loss_all: 0.662492,
+ joint loss: 0.645976, loss_all: 0.669249,
+ joint loss: 0.125364, loss_all: 0.408942,
+[epoch 403] loss_all: 2.408391
+train_ill length: 10982
+ joint loss: 0.638920, loss_all: 0.665552,
+ joint loss: 0.625446, loss_all: 0.658816,
+ joint loss: 0.629917, loss_all: 0.661051,
+ joint loss: 0.132675, loss_all: 0.412430,
+[epoch 404] loss_all: 2.397850
+[epoch 404] #links in candidate set: 476
+train_ill length: 10982
+ joint loss: 0.625847, loss_all: 0.658872,
+ joint loss: 0.625838, loss_all: 0.658867,
+ joint loss: 0.637103, loss_all: 0.664500,
+ joint loss: 0.138364, loss_all: 0.415130,
+[epoch 405] loss_all: 2.397368
+train_ill length: 10982
+ joint loss: 0.617462, loss_all: 0.654440,
+ joint loss: 0.617295, loss_all: 0.654356,
+ joint loss: 0.637761, loss_all: 0.664589,
+ joint loss: 0.124905, loss_all: 0.408161,
+[epoch 406] loss_all: 2.381546
+train_ill length: 10982
+ joint loss: 0.621522, loss_all: 0.656377,
+ joint loss: 0.618441, loss_all: 0.654837,
+ joint loss: 0.622981, loss_all: 0.657107,
+ joint loss: 0.140595, loss_all: 0.415913,
+[epoch 407] loss_all: 2.384234
+train_ill length: 10982
+ joint loss: 0.612194, loss_all: 0.651563,
+ joint loss: 0.629882, loss_all: 0.660407,
+ joint loss: 0.605815, loss_all: 0.648373,
+ joint loss: 0.132057, loss_all: 0.411494,
+[epoch 408] loss_all: 2.371837
+train_ill length: 10982
+ joint loss: 0.621384, loss_all: 0.656011,
+ joint loss: 0.617679, loss_all: 0.654159,
+ joint loss: 0.607746, loss_all: 0.649192,
+ joint loss: 0.116977, loss_all: 0.403807,
+[epoch 409] loss_all: 2.363170
+[epoch 409] #links in candidate set: 419
+
+[epoch 409] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6797 0.8591 0.9204], mr = 53.385, mrr = 0.744, time = 3.1311 s 
+r2l: acc of top [1, 10, 50] = [0.6822 0.8625 0.9207], mr = 58.674, mrr = 0.746, time = 3.1314 s 
+
+train_ill length: 10982
+ joint loss: 0.606415, loss_all: 0.648412,
+ joint loss: 0.612775, loss_all: 0.651592,
+ joint loss: 0.612050, loss_all: 0.651230,
+ joint loss: 0.129593, loss_all: 0.410001,
+[epoch 410] loss_all: 2.361236
+train_ill length: 10982
+ joint loss: 0.609841, loss_all: 0.649914,
+ joint loss: 0.608967, loss_all: 0.649477,
+ joint loss: 0.601457, loss_all: 0.645722,
+ joint loss: 0.139936, loss_all: 0.414962,
+[epoch 411] loss_all: 2.360076
+train_ill length: 10982
+ joint loss: 0.620201, loss_all: 0.654945,
+ joint loss: 0.603693, loss_all: 0.646691,
+ joint loss: 0.593430, loss_all: 0.641559,
+ joint loss: 0.116393, loss_all: 0.403041,
+[epoch 412] loss_all: 2.346236
+train_ill length: 10982
+ joint loss: 0.599065, loss_all: 0.644257,
+ joint loss: 0.595787, loss_all: 0.642619,
+ joint loss: 0.610214, loss_all: 0.649832,
+ joint loss: 0.125662, loss_all: 0.407556,
+[epoch 413] loss_all: 2.344264
+train_ill length: 10982
+ joint loss: 0.593701, loss_all: 0.641387,
+ joint loss: 0.598832, loss_all: 0.643953,
+ joint loss: 0.595766, loss_all: 0.642420,
+ joint loss: 0.130527, loss_all: 0.409800,
+[epoch 414] loss_all: 2.337560
+[epoch 414] #links in candidate set: 396
+train_ill length: 10982
+ joint loss: 0.605094, loss_all: 0.646925,
+ joint loss: 0.599371, loss_all: 0.644064,
+ joint loss: 0.591465, loss_all: 0.640111,
+ joint loss: 0.120208, loss_all: 0.404482,
+[epoch 415] loss_all: 2.335583
+train_ill length: 10982
+ joint loss: 0.581903, loss_all: 0.635230,
+ joint loss: 0.591088, loss_all: 0.639822,
+ joint loss: 0.599328, loss_all: 0.643942,
+ joint loss: 0.120276, loss_all: 0.404416,
+[epoch 416] loss_all: 2.323411
+train_ill length: 10982
+ joint loss: 0.596082, loss_all: 0.642158,
+ joint loss: 0.591114, loss_all: 0.639675,
+ joint loss: 0.586639, loss_all: 0.637437,
+ joint loss: 0.110105, loss_all: 0.399170,
+[epoch 417] loss_all: 2.318440
+train_ill length: 10982
+ joint loss: 0.581823, loss_all: 0.634847,
+ joint loss: 0.583441, loss_all: 0.635656,
+ joint loss: 0.592695, loss_all: 0.640283,
+ joint loss: 0.113467, loss_all: 0.400669,
+[epoch 418] loss_all: 2.311456
+train_ill length: 10982
+ joint loss: 0.585368, loss_all: 0.636460,
+ joint loss: 0.591320, loss_all: 0.639436,
+ joint loss: 0.580171, loss_all: 0.633862,
+ joint loss: 0.108314, loss_all: 0.397933,
+[epoch 419] loss_all: 2.307691
+[epoch 419] #links in candidate set: 384
+
+[epoch 419] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6805 0.8601 0.9196], mr = 54.363, mrr = 0.745, time = 2.9072 s 
+r2l: acc of top [1, 10, 50] = [0.6823 0.8614 0.9209], mr = 59.162, mrr = 0.747, time = 2.9075 s 
+
+train_ill length: 10982
+ joint loss: 0.574633, loss_all: 0.630920,
+ joint loss: 0.578909, loss_all: 0.633057,
+ joint loss: 0.586578, loss_all: 0.636892,
+ joint loss: 0.121856, loss_all: 0.404531,
+[epoch 420] loss_all: 2.305400
+train_ill length: 10982
+ joint loss: 0.581752, loss_all: 0.634390,
+ joint loss: 0.574672, loss_all: 0.630850,
+ joint loss: 0.583180, loss_all: 0.635104,
+ joint loss: 0.115394, loss_all: 0.401211,
+[epoch 421] loss_all: 2.301556
+train_ill length: 10982
+ joint loss: 0.580202, loss_all: 0.633395,
+ joint loss: 0.578501, loss_all: 0.632545,
+ joint loss: 0.571140, loss_all: 0.628864,
+ joint loss: 0.101873, loss_all: 0.394231,
+[epoch 422] loss_all: 2.289034
+train_ill length: 10982
+ joint loss: 0.575428, loss_all: 0.630849,
+ joint loss: 0.577950, loss_all: 0.632110,
+ joint loss: 0.577386, loss_all: 0.631828,
+ joint loss: 0.107239, loss_all: 0.396754,
+[epoch 423] loss_all: 2.291541
+train_ill length: 10982
+ joint loss: 0.569548, loss_all: 0.627739,
+ joint loss: 0.579606, loss_all: 0.632768,
+ joint loss: 0.566954, loss_all: 0.626442,
+ joint loss: 0.107352, loss_all: 0.396641,
+[epoch 424] loss_all: 2.283590
+[epoch 424] #links in candidate set: 375
+train_ill length: 10982
+ joint loss: 0.576228, loss_all: 0.630910,
+ joint loss: 0.576580, loss_all: 0.631086,
+ joint loss: 0.563871, loss_all: 0.624731,
+ joint loss: 0.109995, loss_all: 0.397794,
+[epoch 425] loss_all: 2.284521
+train_ill length: 10982
+ joint loss: 0.578075, loss_all: 0.631741,
+ joint loss: 0.559684, loss_all: 0.622546,
+ joint loss: 0.562302, loss_all: 0.623855,
+ joint loss: 0.103507, loss_all: 0.394457,
+[epoch 426] loss_all: 2.272598
+train_ill length: 10982
+ joint loss: 0.571186, loss_all: 0.628103,
+ joint loss: 0.569070, loss_all: 0.627046,
+ joint loss: 0.556266, loss_all: 0.620644,
+ joint loss: 0.111157, loss_all: 0.398089,
+[epoch 427] loss_all: 2.273882
+train_ill length: 10982
+ joint loss: 0.564687, loss_all: 0.624700,
+ joint loss: 0.564506, loss_all: 0.624609,
+ joint loss: 0.553882, loss_all: 0.619298,
+ joint loss: 0.099522, loss_all: 0.392117,
+[epoch 428] loss_all: 2.260724
+train_ill length: 10982
+ joint loss: 0.555496, loss_all: 0.619955,
+ joint loss: 0.566804, loss_all: 0.625609,
+ joint loss: 0.562247, loss_all: 0.623331,
+ joint loss: 0.104842, loss_all: 0.394628,
+[epoch 429] loss_all: 2.263523
+[epoch 429] #links in candidate set: 368
+
+[epoch 429] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.68   0.8592 0.9195], mr = 55.642, mrr = 0.745, time = 3.0844 s 
+r2l: acc of top [1, 10, 50] = [0.6817 0.8621 0.9196], mr = 59.968, mrr = 0.746, time = 3.0847 s 
+
+train_ill length: 10982
+ joint loss: 0.560448, loss_all: 0.622318,
+ joint loss: 0.552712, loss_all: 0.618450,
+ joint loss: 0.554836, loss_all: 0.619512,
+ joint loss: 0.103034, loss_all: 0.393611,
+[epoch 430] loss_all: 2.253890
+train_ill length: 10982
+ joint loss: 0.562525, loss_all: 0.623149,
+ joint loss: 0.555624, loss_all: 0.619698,
+ joint loss: 0.555125, loss_all: 0.619449,
+ joint loss: 0.104615, loss_all: 0.394194,
+[epoch 431] loss_all: 2.256490
+train_ill length: 10982
+ joint loss: 0.554945, loss_all: 0.619237,
+ joint loss: 0.545867, loss_all: 0.614699,
+ joint loss: 0.552447, loss_all: 0.617989,
+ joint loss: 0.108826, loss_all: 0.396178,
+[epoch 432] loss_all: 2.248102
+train_ill length: 10982
+ joint loss: 0.542216, loss_all: 0.612731,
+ joint loss: 0.554457, loss_all: 0.618852,
+ joint loss: 0.560826, loss_all: 0.622036,
+ joint loss: 0.101932, loss_all: 0.392589,
+[epoch 433] loss_all: 2.246208
+train_ill length: 10982
+ joint loss: 0.552585, loss_all: 0.617780,
+ joint loss: 0.547605, loss_all: 0.615291,
+ joint loss: 0.547011, loss_all: 0.614994,
+ joint loss: 0.095535, loss_all: 0.389255,
+[epoch 434] loss_all: 2.237320
+[epoch 434] #links in candidate set: 361
+train_ill length: 10982
+ joint loss: 0.548943, loss_all: 0.615742,
+ joint loss: 0.555780, loss_all: 0.619161,
+ joint loss: 0.545718, loss_all: 0.614130,
+ joint loss: 0.099434, loss_all: 0.390988,
+[epoch 435] loss_all: 2.240021
+train_ill length: 10982
+ joint loss: 0.537054, loss_all: 0.609670,
+ joint loss: 0.540979, loss_all: 0.611632,
+ joint loss: 0.547629, loss_all: 0.614957,
+ joint loss: 0.104269, loss_all: 0.393277,
+[epoch 436] loss_all: 2.229537
+train_ill length: 10982
+ joint loss: 0.552120, loss_all: 0.617046,
+ joint loss: 0.542182, loss_all: 0.612077,
+ joint loss: 0.541667, loss_all: 0.611819,
+ joint loss: 0.098866, loss_all: 0.390419,
+[epoch 437] loss_all: 2.231360
+train_ill length: 10982
+ joint loss: 0.543320, loss_all: 0.612470,
+ joint loss: 0.544575, loss_all: 0.613098,
+ joint loss: 0.534774, loss_all: 0.608197,
+ joint loss: 0.096658, loss_all: 0.389139,
+[epoch 438] loss_all: 2.222905
+train_ill length: 10982
+ joint loss: 0.539737, loss_all: 0.610544,
+ joint loss: 0.541029, loss_all: 0.611189,
+ joint loss: 0.544845, loss_all: 0.613098,
+ joint loss: 0.091591, loss_all: 0.386471,
+[epoch 439] loss_all: 2.221302
+[epoch 439] #links in candidate set: 352
+
+[epoch 439] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.679  0.8585 0.9188], mr = 57.192, mrr = 0.744, time = 3.0226 s 
+r2l: acc of top [1, 10, 50] = [0.6824 0.8613 0.9189], mr = 61.181, mrr = 0.746, time = 3.0230 s 
+
+train_ill length: 10982
+ joint loss: 0.533460, loss_all: 0.607240,
+ joint loss: 0.545505, loss_all: 0.613263,
+ joint loss: 0.527054, loss_all: 0.604037,
+ joint loss: 0.104375, loss_all: 0.392698,
+[epoch 440] loss_all: 2.217238
+train_ill length: 10982
+ joint loss: 0.535758, loss_all: 0.608245,
+ joint loss: 0.539744, loss_all: 0.610238,
+ joint loss: 0.535254, loss_all: 0.607993,
+ joint loss: 0.094692, loss_all: 0.387712,
+[epoch 441] loss_all: 2.214189
+train_ill length: 10982
+ joint loss: 0.538014, loss_all: 0.609229,
+ joint loss: 0.530293, loss_all: 0.605369,
+ joint loss: 0.531559, loss_all: 0.606002,
+ joint loss: 0.093665, loss_all: 0.387055,
+[epoch 442] loss_all: 2.207656
+train_ill length: 10982
+ joint loss: 0.528079, loss_all: 0.604075,
+ joint loss: 0.534246, loss_all: 0.607159,
+ joint loss: 0.532824, loss_all: 0.606448,
+ joint loss: 0.103801, loss_all: 0.391936,
+[epoch 443] loss_all: 2.209619
+train_ill length: 10982
+ joint loss: 0.530442, loss_all: 0.605122,
+ joint loss: 0.529475, loss_all: 0.604639,
+ joint loss: 0.532977, loss_all: 0.606390,
+ joint loss: 0.090198, loss_all: 0.385000,
+[epoch 444] loss_all: 2.201152
+[epoch 444] #links in candidate set: 346
+train_ill length: 10982
+ joint loss: 0.528399, loss_all: 0.603920,
+ joint loss: 0.524378, loss_all: 0.601910,
+ joint loss: 0.531956, loss_all: 0.605699,
+ joint loss: 0.093523, loss_all: 0.386482,
+[epoch 445] loss_all: 2.198011
+train_ill length: 10982
+ joint loss: 0.529389, loss_all: 0.604270,
+ joint loss: 0.528727, loss_all: 0.603939,
+ joint loss: 0.515833, loss_all: 0.597492,
+ joint loss: 0.095413, loss_all: 0.387282,
+[epoch 446] loss_all: 2.192984
+train_ill length: 10982
+ joint loss: 0.527234, loss_all: 0.603049,
+ joint loss: 0.528277, loss_all: 0.603571,
+ joint loss: 0.525392, loss_all: 0.602128,
+ joint loss: 0.097671, loss_all: 0.388268,
+[epoch 447] loss_all: 2.197016
+train_ill length: 10982
+ joint loss: 0.516961, loss_all: 0.597767,
+ joint loss: 0.525171, loss_all: 0.601872,
+ joint loss: 0.520705, loss_all: 0.599639,
+ joint loss: 0.102183, loss_all: 0.390378,
+[epoch 448] loss_all: 2.189656
+train_ill length: 10982
+ joint loss: 0.521663, loss_all: 0.599924,
+ joint loss: 0.524515, loss_all: 0.601350,
+ joint loss: 0.518970, loss_all: 0.598578,
+ joint loss: 0.092146, loss_all: 0.385166,
+[epoch 449] loss_all: 2.185018
+[epoch 449] #links in candidate set: 344
+
+#new_links_elect: 344
+train_ill.shape: (11326, 2)
+#true_links: 114
+true link ratio: 33.1%
+#entity not in train set: 3625 (left) 1516 (right)
+
+[epoch 449] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6795 0.8578 0.9189], mr = 58.647, mrr = 0.744, time = 2.9268 s 
+r2l: acc of top [1, 10, 50] = [0.6813 0.8614 0.919 ], mr = 62.115, mrr = 0.746, time = 2.9271 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 11326
+ joint loss: 0.606814, loss_all: 0.642383,
+ joint loss: 0.595394, loss_all: 0.636673,
+ joint loss: 0.595815, loss_all: 0.636884,
+ joint loss: 0.212681, loss_all: 0.445317,
+[epoch 450] loss_all: 2.361257
+train_ill length: 11326
+ joint loss: 0.608828, loss_all: 0.643204,
+ joint loss: 0.578051, loss_all: 0.627816,
+ joint loss: 0.595719, loss_all: 0.636650,
+ joint loss: 0.216714, loss_all: 0.447147,
+[epoch 451] loss_all: 2.354818
+train_ill length: 11326
+ joint loss: 0.584432, loss_all: 0.630899,
+ joint loss: 0.596235, loss_all: 0.636800,
+ joint loss: 0.586895, loss_all: 0.632130,
+ joint loss: 0.214527, loss_all: 0.445946,
+[epoch 452] loss_all: 2.345776
+train_ill length: 11326
+ joint loss: 0.586632, loss_all: 0.631820,
+ joint loss: 0.594350, loss_all: 0.635679,
+ joint loss: 0.580002, loss_all: 0.628505,
+ joint loss: 0.208281, loss_all: 0.442644,
+[epoch 453] loss_all: 2.338650
+train_ill length: 11326
+ joint loss: 0.587819, loss_all: 0.632206,
+ joint loss: 0.583630, loss_all: 0.630111,
+ joint loss: 0.581321, loss_all: 0.628956,
+ joint loss: 0.218734, loss_all: 0.447663,
+[epoch 454] loss_all: 2.338936
+[epoch 454] #links in candidate set: 365
+train_ill length: 11326
+ joint loss: 0.592636, loss_all: 0.634552,
+ joint loss: 0.575812, loss_all: 0.626140,
+ joint loss: 0.576324, loss_all: 0.626396,
+ joint loss: 0.217022, loss_all: 0.446745,
+[epoch 455] loss_all: 2.333832
+train_ill length: 11326
+ joint loss: 0.575688, loss_all: 0.625907,
+ joint loss: 0.581540, loss_all: 0.628833,
+ joint loss: 0.580934, loss_all: 0.628530,
+ joint loss: 0.186912, loss_all: 0.431519,
+[epoch 456] loss_all: 2.314790
+train_ill length: 11326
+ joint loss: 0.560770, loss_all: 0.618258,
+ joint loss: 0.578548, loss_all: 0.627147,
+ joint loss: 0.598480, loss_all: 0.637113,
+ joint loss: 0.177272, loss_all: 0.426509,
+[epoch 457] loss_all: 2.309026
+train_ill length: 11326
+ joint loss: 0.567239, loss_all: 0.621338,
+ joint loss: 0.576812, loss_all: 0.626124,
+ joint loss: 0.574675, loss_all: 0.625056,
+ joint loss: 0.196189, loss_all: 0.435813,
+[epoch 458] loss_all: 2.308331
+train_ill length: 11326
+ joint loss: 0.569048, loss_all: 0.622103,
+ joint loss: 0.576529, loss_all: 0.625843,
+ joint loss: 0.568972, loss_all: 0.622064,
+ joint loss: 0.178204, loss_all: 0.426681,
+[epoch 459] loss_all: 2.296691
+[epoch 459] #links in candidate set: 322
+
+[epoch 459] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6809 0.8588 0.9189], mr = 59.271, mrr = 0.746, time = 3.1097 s 
+r2l: acc of top [1, 10, 50] = [0.6818 0.8627 0.9193], mr = 62.325, mrr = 0.747, time = 3.1100 s 
+
+train_ill length: 11326
+ joint loss: 0.559816, loss_all: 0.617346,
+ joint loss: 0.574883, loss_all: 0.624880,
+ joint loss: 0.568983, loss_all: 0.621930,
+ joint loss: 0.184780, loss_all: 0.429828,
+[epoch 460] loss_all: 2.293983
+train_ill length: 11326
+ joint loss: 0.568368, loss_all: 0.621480,
+ joint loss: 0.566162, loss_all: 0.620377,
+ joint loss: 0.564625, loss_all: 0.619608,
+ joint loss: 0.189250, loss_all: 0.431921,
+[epoch 461] loss_all: 2.293386
+train_ill length: 11326
+ joint loss: 0.569960, loss_all: 0.622069,
+ joint loss: 0.560074, loss_all: 0.617126,
+ joint loss: 0.557896, loss_all: 0.616037,
+ joint loss: 0.177428, loss_all: 0.425803,
+[epoch 462] loss_all: 2.281036
+train_ill length: 11326
+ joint loss: 0.565212, loss_all: 0.619574,
+ joint loss: 0.566491, loss_all: 0.620214,
+ joint loss: 0.555654, loss_all: 0.614795,
+ joint loss: 0.177353, loss_all: 0.425645,
+[epoch 463] loss_all: 2.280228
+train_ill length: 11326
+ joint loss: 0.548564, loss_all: 0.611099,
+ joint loss: 0.555544, loss_all: 0.614589,
+ joint loss: 0.571066, loss_all: 0.622350,
+ joint loss: 0.166078, loss_all: 0.419856,
+[epoch 464] loss_all: 2.267894
+[epoch 464] #links in candidate set: 307
+train_ill length: 11326
+ joint loss: 0.546386, loss_all: 0.609818,
+ joint loss: 0.564395, loss_all: 0.618823,
+ joint loss: 0.555192, loss_all: 0.614221,
+ joint loss: 0.190932, loss_all: 0.432091,
+[epoch 465] loss_all: 2.274953
+train_ill length: 11326
+ joint loss: 0.555154, loss_all: 0.614040,
+ joint loss: 0.547674, loss_all: 0.610300,
+ joint loss: 0.547434, loss_all: 0.610180,
+ joint loss: 0.186370, loss_all: 0.429648,
+[epoch 466] loss_all: 2.264168
+train_ill length: 11326
+ joint loss: 0.543846, loss_all: 0.608252,
+ joint loss: 0.556699, loss_all: 0.614678,
+ joint loss: 0.551811, loss_all: 0.612234,
+ joint loss: 0.182252, loss_all: 0.427454,
+[epoch 467] loss_all: 2.262618
+train_ill length: 11326
+ joint loss: 0.551346, loss_all: 0.611850,
+ joint loss: 0.530354, loss_all: 0.601354,
+ joint loss: 0.554585, loss_all: 0.613470,
+ joint loss: 0.169592, loss_all: 0.420973,
+[epoch 468] loss_all: 2.247648
+train_ill length: 11326
+ joint loss: 0.550231, loss_all: 0.611164,
+ joint loss: 0.541740, loss_all: 0.606918,
+ joint loss: 0.543346, loss_all: 0.607721,
+ joint loss: 0.181416, loss_all: 0.426756,
+[epoch 469] loss_all: 2.252559
+[epoch 469] #links in candidate set: 289
+
+[epoch 469] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.682  0.8598 0.918 ], mr = 60.361, mrr = 0.747, time = 2.9271 s 
+r2l: acc of top [1, 10, 50] = [0.6818 0.8617 0.9188], mr = 63.232, mrr = 0.747, time = 2.9274 s 
+
+train_ill length: 11326
+ joint loss: 0.548035, loss_all: 0.609919,
+ joint loss: 0.551838, loss_all: 0.611821,
+ joint loss: 0.534923, loss_all: 0.603363,
+ joint loss: 0.155361, loss_all: 0.413582,
+[epoch 470] loss_all: 2.238685
+train_ill length: 11326
+ joint loss: 0.540712, loss_all: 0.606053,
+ joint loss: 0.548709, loss_all: 0.610052,
+ joint loss: 0.547630, loss_all: 0.609512,
+ joint loss: 0.166907, loss_all: 0.419150,
+[epoch 471] loss_all: 2.244767
+train_ill length: 11326
+ joint loss: 0.541095, loss_all: 0.606097,
+ joint loss: 0.541294, loss_all: 0.606197,
+ joint loss: 0.534454, loss_all: 0.602777,
+ joint loss: 0.175373, loss_all: 0.423236,
+[epoch 472] loss_all: 2.238307
+train_ill length: 11326
+ joint loss: 0.540138, loss_all: 0.605442,
+ joint loss: 0.531978, loss_all: 0.601362,
+ joint loss: 0.543408, loss_all: 0.607077,
+ joint loss: 0.168745, loss_all: 0.419746,
+[epoch 473] loss_all: 2.233626
+train_ill length: 11326
+ joint loss: 0.531976, loss_all: 0.601217,
+ joint loss: 0.538789, loss_all: 0.604624,
+ joint loss: 0.529985, loss_all: 0.600222,
+ joint loss: 0.158861, loss_all: 0.414660,
+[epoch 474] loss_all: 2.220723
+[epoch 474] #links in candidate set: 283
+train_ill length: 11326
+ joint loss: 0.530213, loss_all: 0.600193,
+ joint loss: 0.538854, loss_all: 0.604514,
+ joint loss: 0.528721, loss_all: 0.599447,
+ joint loss: 0.165402, loss_all: 0.417787,
+[epoch 475] loss_all: 2.221941
+train_ill length: 11326
+ joint loss: 0.525514, loss_all: 0.597691,
+ joint loss: 0.533966, loss_all: 0.601916,
+ joint loss: 0.525722, loss_all: 0.597794,
+ joint loss: 0.162314, loss_all: 0.416091,
+[epoch 476] loss_all: 2.213492
+train_ill length: 11326
+ joint loss: 0.532250, loss_all: 0.600866,
+ joint loss: 0.522413, loss_all: 0.595948,
+ joint loss: 0.530211, loss_all: 0.599847,
+ joint loss: 0.168654, loss_all: 0.419068,
+[epoch 477] loss_all: 2.215729
+train_ill length: 11326
+ joint loss: 0.521457, loss_all: 0.595313,
+ joint loss: 0.533377, loss_all: 0.601273,
+ joint loss: 0.524838, loss_all: 0.597003,
+ joint loss: 0.159946, loss_all: 0.414557,
+[epoch 478] loss_all: 2.208148
+train_ill length: 11326
+ joint loss: 0.535784, loss_all: 0.602346,
+ joint loss: 0.525203, loss_all: 0.597056,
+ joint loss: 0.518920, loss_all: 0.593914,
+ joint loss: 0.156183, loss_all: 0.412546,
+[epoch 479] loss_all: 2.205863
+[epoch 479] #links in candidate set: 277
+
+[epoch 479] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6825 0.8596 0.9173], mr = 61.682, mrr = 0.747, time = 3.1107 s 
+r2l: acc of top [1, 10, 50] = [0.6819 0.8606 0.9187], mr = 64.049, mrr = 0.747, time = 3.1110 s 
+
+train_ill length: 11326
+ joint loss: 0.514844, loss_all: 0.591722,
+ joint loss: 0.525337, loss_all: 0.596968,
+ joint loss: 0.524644, loss_all: 0.596622,
+ joint loss: 0.162353, loss_all: 0.415476,
+[epoch 480] loss_all: 2.200788
+train_ill length: 11326
+ joint loss: 0.518391, loss_all: 0.593345,
+ joint loss: 0.521465, loss_all: 0.594882,
+ joint loss: 0.524384, loss_all: 0.596341,
+ joint loss: 0.155926, loss_all: 0.412112,
+[epoch 481] loss_all: 2.196681
+train_ill length: 11326
+ joint loss: 0.515051, loss_all: 0.591501,
+ joint loss: 0.524077, loss_all: 0.596014,
+ joint loss: 0.515400, loss_all: 0.591676,
+ joint loss: 0.157632, loss_all: 0.412792,
+[epoch 482] loss_all: 2.191984
+train_ill length: 11326
+ joint loss: 0.522549, loss_all: 0.595107,
+ joint loss: 0.513582, loss_all: 0.590624,
+ joint loss: 0.521077, loss_all: 0.594371,
+ joint loss: 0.149908, loss_all: 0.408787,
+[epoch 483] loss_all: 2.188889
+train_ill length: 11326
+ joint loss: 0.513164, loss_all: 0.590244,
+ joint loss: 0.515045, loss_all: 0.591185,
+ joint loss: 0.511941, loss_all: 0.589633,
+ joint loss: 0.155906, loss_all: 0.411615,
+[epoch 484] loss_all: 2.182677
+[epoch 484] #links in candidate set: 272
+train_ill length: 11326
+ joint loss: 0.512873, loss_all: 0.589949,
+ joint loss: 0.522168, loss_all: 0.594596,
+ joint loss: 0.507922, loss_all: 0.587473,
+ joint loss: 0.160446, loss_all: 0.413735,
+[epoch 485] loss_all: 2.185752
+train_ill length: 11326
+ joint loss: 0.512042, loss_all: 0.589372,
+ joint loss: 0.511979, loss_all: 0.589341,
+ joint loss: 0.510147, loss_all: 0.588425,
+ joint loss: 0.153108, loss_all: 0.409905,
+[epoch 486] loss_all: 2.177043
+train_ill length: 11326
+ joint loss: 0.511279, loss_all: 0.588807,
+ joint loss: 0.508383, loss_all: 0.587360,
+ joint loss: 0.510706, loss_all: 0.588521,
+ joint loss: 0.145632, loss_all: 0.405984,
+[epoch 487] loss_all: 2.170672
+train_ill length: 11326
+ joint loss: 0.500187, loss_all: 0.583125,
+ joint loss: 0.503675, loss_all: 0.584869,
+ joint loss: 0.509453, loss_all: 0.587758,
+ joint loss: 0.156883, loss_all: 0.411474,
+[epoch 488] loss_all: 2.167226
+train_ill length: 11326
+ joint loss: 0.511245, loss_all: 0.588494,
+ joint loss: 0.509889, loss_all: 0.587816,
+ joint loss: 0.500977, loss_all: 0.583360,
+ joint loss: 0.155196, loss_all: 0.410469,
+[epoch 489] loss_all: 2.170138
+[epoch 489] #links in candidate set: 268
+
+[epoch 489] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6819 0.8595 0.9169], mr = 63.000, mrr = 0.746, time = 2.9805 s 
+r2l: acc of top [1, 10, 50] = [0.6818 0.861  0.9184], mr = 65.032, mrr = 0.747, time = 2.9809 s 
+
+train_ill length: 11326
+ joint loss: 0.494705, loss_all: 0.580080,
+ joint loss: 0.505169, loss_all: 0.585312,
+ joint loss: 0.509128, loss_all: 0.587292,
+ joint loss: 0.155623, loss_all: 0.410539,
+[epoch 490] loss_all: 2.163223
+train_ill length: 11326
+ joint loss: 0.501974, loss_all: 0.583557,
+ joint loss: 0.502571, loss_all: 0.583855,
+ joint loss: 0.508537, loss_all: 0.586838,
+ joint loss: 0.149035, loss_all: 0.407087,
+[epoch 491] loss_all: 2.161336
+train_ill length: 11326
+ joint loss: 0.495356, loss_all: 0.580141,
+ joint loss: 0.506175, loss_all: 0.585551,
+ joint loss: 0.497080, loss_all: 0.581004,
+ joint loss: 0.150767, loss_all: 0.407847,
+[epoch 492] loss_all: 2.154544
+train_ill length: 11326
+ joint loss: 0.503966, loss_all: 0.584216,
+ joint loss: 0.500526, loss_all: 0.582496,
+ joint loss: 0.500460, loss_all: 0.582462,
+ joint loss: 0.153145, loss_all: 0.408805,
+[epoch 493] loss_all: 2.157979
+train_ill length: 11326
+ joint loss: 0.504747, loss_all: 0.584498,
+ joint loss: 0.499157, loss_all: 0.581703,
+ joint loss: 0.489831, loss_all: 0.577039,
+ joint loss: 0.146352, loss_all: 0.405300,
+[epoch 494] loss_all: 2.148540
+[epoch 494] #links in candidate set: 260
+train_ill length: 11326
+ joint loss: 0.500007, loss_all: 0.581976,
+ joint loss: 0.496726, loss_all: 0.580336,
+ joint loss: 0.498160, loss_all: 0.581053,
+ joint loss: 0.145816, loss_all: 0.404881,
+[epoch 495] loss_all: 2.148245
+train_ill length: 11326
+ joint loss: 0.494343, loss_all: 0.578945,
+ joint loss: 0.495464, loss_all: 0.579506,
+ joint loss: 0.491399, loss_all: 0.577473,
+ joint loss: 0.143931, loss_all: 0.403739,
+[epoch 496] loss_all: 2.139664
+train_ill length: 11326
+ joint loss: 0.500287, loss_all: 0.581792,
+ joint loss: 0.493043, loss_all: 0.578170,
+ joint loss: 0.497046, loss_all: 0.580171,
+ joint loss: 0.144971, loss_all: 0.404134,
+[epoch 497] loss_all: 2.144267
+train_ill length: 11326
+ joint loss: 0.494883, loss_all: 0.578913,
+ joint loss: 0.487375, loss_all: 0.575159,
+ joint loss: 0.488412, loss_all: 0.575678,
+ joint loss: 0.149685, loss_all: 0.406314,
+[epoch 498] loss_all: 2.136065
+train_ill length: 11326
+ joint loss: 0.488496, loss_all: 0.575576,
+ joint loss: 0.490880, loss_all: 0.576768,
+ joint loss: 0.496286, loss_all: 0.579471,
+ joint loss: 0.147466, loss_all: 0.405061,
+[epoch 499] loss_all: 2.136875
+[epoch 499] #links in candidate set: 257
+
+#new_links_elect: 257
+train_ill.shape: (11583, 2)
+#true_links: 76
+true link ratio: 29.6%
+#entity not in train set: 3368 (left) 1259 (right)
+
+[epoch 499] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6809 0.8595 0.9167], mr = 64.473, mrr = 0.746, time = 2.8469 s 
+r2l: acc of top [1, 10, 50] = [0.681  0.8609 0.9175], mr = 66.027, mrr = 0.746, time = 2.8472 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 11583
+ joint loss: 0.544364, loss_all: 0.603351,
+ joint loss: 0.561523, loss_all: 0.611931,
+ joint loss: 0.556934, loss_all: 0.609636,
+ joint loss: 0.234644, loss_all: 0.448491,
+[epoch 500] loss_all: 2.273409
+train_ill length: 11583
+ joint loss: 0.546558, loss_all: 0.604304,
+ joint loss: 0.547685, loss_all: 0.604867,
+ joint loss: 0.559920, loss_all: 0.610985,
+ joint loss: 0.243240, loss_all: 0.452644,
+[epoch 501] loss_all: 2.272800
+train_ill length: 11583
+ joint loss: 0.552147, loss_all: 0.606927,
+ joint loss: 0.541644, loss_all: 0.601675,
+ joint loss: 0.547591, loss_all: 0.604649,
+ joint loss: 0.230822, loss_all: 0.446264,
+[epoch 502] loss_all: 2.259515
+train_ill length: 11583
+ joint loss: 0.541780, loss_all: 0.601617,
+ joint loss: 0.541110, loss_all: 0.601282,
+ joint loss: 0.553280, loss_all: 0.607366,
+ joint loss: 0.233973, loss_all: 0.447713,
+[epoch 503] loss_all: 2.257977
+train_ill length: 11583
+ joint loss: 0.538786, loss_all: 0.599982,
+ joint loss: 0.533486, loss_all: 0.597332,
+ joint loss: 0.549702, loss_all: 0.605440,
+ joint loss: 0.227793, loss_all: 0.444485,
+[epoch 504] loss_all: 2.247239
+[epoch 504] #links in candidate set: 291
+train_ill length: 11583
+ joint loss: 0.552736, loss_all: 0.606807,
+ joint loss: 0.539710, loss_all: 0.600294,
+ joint loss: 0.533123, loss_all: 0.597001,
+ joint loss: 0.219673, loss_all: 0.440276,
+[epoch 505] loss_all: 2.244379
+train_ill length: 11583
+ joint loss: 0.534295, loss_all: 0.597379,
+ joint loss: 0.529755, loss_all: 0.595109,
+ joint loss: 0.544337, loss_all: 0.602400,
+ joint loss: 0.220385, loss_all: 0.440424,
+[epoch 506] loss_all: 2.235312
+train_ill length: 11583
+ joint loss: 0.544362, loss_all: 0.602213,
+ joint loss: 0.534079, loss_all: 0.597071,
+ joint loss: 0.528847, loss_all: 0.594455,
+ joint loss: 0.214673, loss_all: 0.437368,
+[epoch 507] loss_all: 2.231106
+train_ill length: 11583
+ joint loss: 0.538788, loss_all: 0.599306,
+ joint loss: 0.524501, loss_all: 0.592162,
+ joint loss: 0.532477, loss_all: 0.596150,
+ joint loss: 0.213727, loss_all: 0.436775,
+[epoch 508] loss_all: 2.224394
+train_ill length: 11583
+ joint loss: 0.532999, loss_all: 0.596294,
+ joint loss: 0.532762, loss_all: 0.596176,
+ joint loss: 0.522580, loss_all: 0.591085,
+ joint loss: 0.228196, loss_all: 0.443893,
+[epoch 509] loss_all: 2.227448
+[epoch 509] #links in candidate set: 244
+
+[epoch 509] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6828 0.8597 0.9175], mr = 63.876, mrr = 0.747, time = 2.9636 s 
+r2l: acc of top [1, 10, 50] = [0.6822 0.8615 0.9182], mr = 65.374, mrr = 0.747, time = 2.9639 s 
+
+train_ill length: 11583
+ joint loss: 0.544755, loss_all: 0.602023,
+ joint loss: 0.517794, loss_all: 0.588543,
+ joint loss: 0.521238, loss_all: 0.590265,
+ joint loss: 0.211901, loss_all: 0.435596,
+[epoch 510] loss_all: 2.216427
+train_ill length: 11583
+ joint loss: 0.520647, loss_all: 0.589765,
+ joint loss: 0.525549, loss_all: 0.592216,
+ joint loss: 0.531302, loss_all: 0.595093,
+ joint loss: 0.217448, loss_all: 0.438166,
+[epoch 511] loss_all: 2.215240
+train_ill length: 11583
+ joint loss: 0.529492, loss_all: 0.594021,
+ joint loss: 0.524016, loss_all: 0.591283,
+ joint loss: 0.517226, loss_all: 0.587888,
+ joint loss: 0.215487, loss_all: 0.437019,
+[epoch 512] loss_all: 2.210212
+train_ill length: 11583
+ joint loss: 0.530245, loss_all: 0.594238,
+ joint loss: 0.522763, loss_all: 0.590497,
+ joint loss: 0.513750, loss_all: 0.585990,
+ joint loss: 0.220579, loss_all: 0.439405,
+[epoch 513] loss_all: 2.210129
+train_ill length: 11583
+ joint loss: 0.513267, loss_all: 0.585569,
+ joint loss: 0.517899, loss_all: 0.587885,
+ joint loss: 0.521563, loss_all: 0.589717,
+ joint loss: 0.213479, loss_all: 0.435675,
+[epoch 514] loss_all: 2.198846
+[epoch 514] #links in candidate set: 235
+train_ill length: 11583
+ joint loss: 0.512342, loss_all: 0.585026,
+ joint loss: 0.523186, loss_all: 0.590448,
+ joint loss: 0.519782, loss_all: 0.588746,
+ joint loss: 0.209945, loss_all: 0.433828,
+[epoch 515] loss_all: 2.198048
+train_ill length: 11583
+ joint loss: 0.514058, loss_all: 0.585705,
+ joint loss: 0.513769, loss_all: 0.585561,
+ joint loss: 0.515699, loss_all: 0.586526,
+ joint loss: 0.209927, loss_all: 0.433640,
+[epoch 516] loss_all: 2.191431
+train_ill length: 11583
+ joint loss: 0.521032, loss_all: 0.589047,
+ joint loss: 0.512789, loss_all: 0.584926,
+ joint loss: 0.508577, loss_all: 0.582820,
+ joint loss: 0.213245, loss_all: 0.435154,
+[epoch 517] loss_all: 2.191946
+train_ill length: 11583
+ joint loss: 0.507824, loss_all: 0.582263,
+ joint loss: 0.506944, loss_all: 0.581823,
+ joint loss: 0.514601, loss_all: 0.585651,
+ joint loss: 0.208390, loss_all: 0.432545,
+[epoch 518] loss_all: 2.182281
+train_ill length: 11583
+ joint loss: 0.513698, loss_all: 0.585049,
+ joint loss: 0.510791, loss_all: 0.583595,
+ joint loss: 0.500711, loss_all: 0.578555,
+ joint loss: 0.209889, loss_all: 0.433144,
+[epoch 519] loss_all: 2.180343
+[epoch 519] #links in candidate set: 227
+
+[epoch 519] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6827 0.859  0.9175], mr = 64.556, mrr = 0.747, time = 2.8780 s 
+r2l: acc of top [1, 10, 50] = [0.6824 0.8617 0.9176], mr = 65.607, mrr = 0.747, time = 2.8784 s 
+
+train_ill length: 11583
+ joint loss: 0.496116, loss_all: 0.576077,
+ joint loss: 0.505345, loss_all: 0.580692,
+ joint loss: 0.521834, loss_all: 0.588937,
+ joint loss: 0.201888, loss_all: 0.428964,
+[epoch 520] loss_all: 2.174670
+train_ill length: 11583
+ joint loss: 0.501974, loss_all: 0.578838,
+ joint loss: 0.500682, loss_all: 0.578192,
+ joint loss: 0.513524, loss_all: 0.584613,
+ joint loss: 0.200787, loss_all: 0.428245,
+[epoch 521] loss_all: 2.169888
+train_ill length: 11583
+ joint loss: 0.501947, loss_all: 0.578693,
+ joint loss: 0.501164, loss_all: 0.578301,
+ joint loss: 0.504292, loss_all: 0.579865,
+ joint loss: 0.204865, loss_all: 0.430152,
+[epoch 522] loss_all: 2.167012
+train_ill length: 11583
+ joint loss: 0.503003, loss_all: 0.579051,
+ joint loss: 0.503906, loss_all: 0.579502,
+ joint loss: 0.506279, loss_all: 0.580689,
+ joint loss: 0.189020, loss_all: 0.422059,
+[epoch 523] loss_all: 2.161302
+train_ill length: 11583
+ joint loss: 0.489769, loss_all: 0.572269,
+ joint loss: 0.504155, loss_all: 0.579462,
+ joint loss: 0.500517, loss_all: 0.577643,
+ joint loss: 0.200732, loss_all: 0.427750,
+[epoch 524] loss_all: 2.157124
+[epoch 524] #links in candidate set: 218
+train_ill length: 11583
+ joint loss: 0.500719, loss_all: 0.577623,
+ joint loss: 0.496668, loss_all: 0.575598,
+ joint loss: 0.504243, loss_all: 0.579385,
+ joint loss: 0.188820, loss_all: 0.421674,
+[epoch 525] loss_all: 2.154280
+train_ill length: 11583
+ joint loss: 0.496512, loss_all: 0.575393,
+ joint loss: 0.504504, loss_all: 0.579389,
+ joint loss: 0.490028, loss_all: 0.572151,
+ joint loss: 0.191507, loss_all: 0.422890,
+[epoch 526] loss_all: 2.149823
+train_ill length: 11583
+ joint loss: 0.492582, loss_all: 0.573230,
+ joint loss: 0.495024, loss_all: 0.574451,
+ joint loss: 0.494727, loss_all: 0.574302,
+ joint loss: 0.196121, loss_all: 0.425000,
+[epoch 527] loss_all: 2.146982
+train_ill length: 11583
+ joint loss: 0.486946, loss_all: 0.570275,
+ joint loss: 0.497568, loss_all: 0.575587,
+ joint loss: 0.489316, loss_all: 0.571460,
+ joint loss: 0.180928, loss_all: 0.417267,
+[epoch 528] loss_all: 2.134589
+train_ill length: 11583
+ joint loss: 0.489710, loss_all: 0.571508,
+ joint loss: 0.492677, loss_all: 0.572992,
+ joint loss: 0.493576, loss_all: 0.573441,
+ joint loss: 0.190263, loss_all: 0.421785,
+[epoch 529] loss_all: 2.139725
+[epoch 529] #links in candidate set: 212
+
+[epoch 529] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6822 0.8593 0.9168], mr = 65.698, mrr = 0.746, time = 2.9903 s 
+r2l: acc of top [1, 10, 50] = [0.6818 0.861  0.9171], mr = 66.616, mrr = 0.747, time = 2.9906 s 
+
+train_ill length: 11583
+ joint loss: 0.498248, loss_all: 0.575616,
+ joint loss: 0.484554, loss_all: 0.568769,
+ joint loss: 0.484331, loss_all: 0.568657,
+ joint loss: 0.186709, loss_all: 0.419846,
+[epoch 530] loss_all: 2.132888
+train_ill length: 11583
+ joint loss: 0.486510, loss_all: 0.569580,
+ joint loss: 0.496269, loss_all: 0.574459,
+ joint loss: 0.482794, loss_all: 0.567722,
+ joint loss: 0.186155, loss_all: 0.419402,
+[epoch 531] loss_all: 2.131163
+train_ill length: 11583
+ joint loss: 0.488079, loss_all: 0.570174,
+ joint loss: 0.483340, loss_all: 0.567804,
+ joint loss: 0.485080, loss_all: 0.568674,
+ joint loss: 0.188107, loss_all: 0.420188,
+[epoch 532] loss_all: 2.126841
+train_ill length: 11583
+ joint loss: 0.481833, loss_all: 0.566939,
+ joint loss: 0.489123, loss_all: 0.570584,
+ joint loss: 0.491636, loss_all: 0.571840,
+ joint loss: 0.189276, loss_all: 0.420660,
+[epoch 533] loss_all: 2.130023
+train_ill length: 11583
+ joint loss: 0.482092, loss_all: 0.566899,
+ joint loss: 0.480548, loss_all: 0.566127,
+ joint loss: 0.482635, loss_all: 0.567171,
+ joint loss: 0.189329, loss_all: 0.420518,
+[epoch 534] loss_all: 2.120716
+[epoch 534] #links in candidate set: 209
+train_ill length: 11583
+ joint loss: 0.480868, loss_all: 0.566141,
+ joint loss: 0.481784, loss_all: 0.566599,
+ joint loss: 0.485256, loss_all: 0.568336,
+ joint loss: 0.183062, loss_all: 0.417238,
+[epoch 535] loss_all: 2.118314
+train_ill length: 11583
+ joint loss: 0.485399, loss_all: 0.568209,
+ joint loss: 0.476632, loss_all: 0.563825,
+ joint loss: 0.477848, loss_all: 0.564433,
+ joint loss: 0.183228, loss_all: 0.417123,
+[epoch 536] loss_all: 2.113591
+train_ill length: 11583
+ joint loss: 0.479808, loss_all: 0.565327,
+ joint loss: 0.472923, loss_all: 0.561885,
+ joint loss: 0.492759, loss_all: 0.571803,
+ joint loss: 0.183902, loss_all: 0.417374,
+[epoch 537] loss_all: 2.116390
+train_ill length: 11583
+ joint loss: 0.478993, loss_all: 0.564742,
+ joint loss: 0.475904, loss_all: 0.563197,
+ joint loss: 0.484234, loss_all: 0.567362,
+ joint loss: 0.171391, loss_all: 0.410941,
+[epoch 538] loss_all: 2.106242
+train_ill length: 11583
+ joint loss: 0.477819, loss_all: 0.563986,
+ joint loss: 0.479000, loss_all: 0.564577,
+ joint loss: 0.475756, loss_all: 0.562955,
+ joint loss: 0.171655, loss_all: 0.410904,
+[epoch 539] loss_all: 2.102422
+[epoch 539] #links in candidate set: 201
+
+[epoch 539] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6814 0.8587 0.9172], mr = 67.029, mrr = 0.746, time = 2.9454 s 
+r2l: acc of top [1, 10, 50] = [0.6817 0.8613 0.9161], mr = 67.615, mrr = 0.746, time = 2.9457 s 
+
+train_ill length: 11583
+ joint loss: 0.475750, loss_all: 0.562721,
+ joint loss: 0.479636, loss_all: 0.564664,
+ joint loss: 0.464784, loss_all: 0.557237,
+ joint loss: 0.181850, loss_all: 0.415771,
+[epoch 540] loss_all: 2.100393
+train_ill length: 11583
+ joint loss: 0.473712, loss_all: 0.561595,
+ joint loss: 0.472789, loss_all: 0.561134,
+ joint loss: 0.479761, loss_all: 0.564620,
+ joint loss: 0.180086, loss_all: 0.414782,
+[epoch 541] loss_all: 2.102130
+train_ill length: 11583
+ joint loss: 0.466365, loss_all: 0.557736,
+ joint loss: 0.475303, loss_all: 0.562205,
+ joint loss: 0.478055, loss_all: 0.563581,
+ joint loss: 0.173328, loss_all: 0.411217,
+[epoch 542] loss_all: 2.094738
+train_ill length: 11583
+ joint loss: 0.481931, loss_all: 0.565365,
+ joint loss: 0.472277, loss_all: 0.560538,
+ joint loss: 0.469197, loss_all: 0.558998,
+ joint loss: 0.172596, loss_all: 0.410698,
+[epoch 543] loss_all: 2.095600
+train_ill length: 11583
+ joint loss: 0.469086, loss_all: 0.558802,
+ joint loss: 0.467748, loss_all: 0.558133,
+ joint loss: 0.466504, loss_all: 0.557511,
+ joint loss: 0.178050, loss_all: 0.413284,
+[epoch 544] loss_all: 2.087730
+[epoch 544] #links in candidate set: 197
+train_ill length: 11583
+ joint loss: 0.477224, loss_all: 0.562727,
+ joint loss: 0.465908, loss_all: 0.557069,
+ joint loss: 0.463226, loss_all: 0.555728,
+ joint loss: 0.180325, loss_all: 0.414278,
+[epoch 545] loss_all: 2.089802
+train_ill length: 11583
+ joint loss: 0.464567, loss_all: 0.556247,
+ joint loss: 0.464124, loss_all: 0.556025,
+ joint loss: 0.467674, loss_all: 0.557800,
+ joint loss: 0.176719, loss_all: 0.412323,
+[epoch 546] loss_all: 2.082395
+train_ill length: 11583
+ joint loss: 0.464391, loss_all: 0.555964,
+ joint loss: 0.469313, loss_all: 0.558425,
+ joint loss: 0.467091, loss_all: 0.557314,
+ joint loss: 0.174590, loss_all: 0.411063,
+[epoch 547] loss_all: 2.082766
+train_ill length: 11583
+ joint loss: 0.463343, loss_all: 0.555266,
+ joint loss: 0.466658, loss_all: 0.556923,
+ joint loss: 0.455693, loss_all: 0.551441,
+ joint loss: 0.177823, loss_all: 0.412506,
+[epoch 548] loss_all: 2.076136
+train_ill length: 11583
+ joint loss: 0.461720, loss_all: 0.554371,
+ joint loss: 0.463661, loss_all: 0.555341,
+ joint loss: 0.466429, loss_all: 0.556726,
+ joint loss: 0.173889, loss_all: 0.410455,
+[epoch 549] loss_all: 2.076893
+[epoch 549] #links in candidate set: 194
+
+#new_links_elect: 194
+train_ill.shape: (11777, 2)
+#true_links: 43
+true link ratio: 22.2%
+#entity not in train set: 3174 (left) 1065 (right)
+
+[epoch 549] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6809 0.8583 0.9163], mr = 68.242, mrr = 0.745, time = 2.8544 s 
+r2l: acc of top [1, 10, 50] = [0.6817 0.8605 0.9157], mr = 68.600, mrr = 0.746, time = 2.8547 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 11777
+ joint loss: 0.527955, loss_all: 0.587299,
+ joint loss: 0.513430, loss_all: 0.580037,
+ joint loss: 0.507797, loss_all: 0.577221,
+ joint loss: 0.237405, loss_all: 0.442025,
+[epoch 550] loss_all: 2.186582
+train_ill length: 11777
+ joint loss: 0.515777, loss_all: 0.581064,
+ joint loss: 0.508320, loss_all: 0.577335,
+ joint loss: 0.515568, loss_all: 0.580959,
+ joint loss: 0.242997, loss_all: 0.444674,
+[epoch 551] loss_all: 2.184032
+train_ill length: 11777
+ joint loss: 0.501494, loss_all: 0.573729,
+ joint loss: 0.530744, loss_all: 0.588353,
+ joint loss: 0.501714, loss_all: 0.573838,
+ joint loss: 0.242231, loss_all: 0.444097,
+[epoch 552] loss_all: 2.180017
+train_ill length: 11777
+ joint loss: 0.499048, loss_all: 0.572389,
+ joint loss: 0.521676, loss_all: 0.583704,
+ joint loss: 0.511592, loss_all: 0.578661,
+ joint loss: 0.227702, loss_all: 0.436717,
+[epoch 553] loss_all: 2.171471
+train_ill length: 11777
+ joint loss: 0.510418, loss_all: 0.577965,
+ joint loss: 0.508725, loss_all: 0.577119,
+ joint loss: 0.501172, loss_all: 0.573342,
+ joint loss: 0.235224, loss_all: 0.440368,
+[epoch 554] loss_all: 2.168793
+[epoch 554] #links in candidate set: 237
+train_ill length: 11777
+ joint loss: 0.497948, loss_all: 0.571507,
+ joint loss: 0.505486, loss_all: 0.575276,
+ joint loss: 0.509942, loss_all: 0.577504,
+ joint loss: 0.234172, loss_all: 0.439619,
+[epoch 555] loss_all: 2.163907
+train_ill length: 11777
+ joint loss: 0.488555, loss_all: 0.566624,
+ joint loss: 0.510775, loss_all: 0.577734,
+ joint loss: 0.505777, loss_all: 0.575235,
+ joint loss: 0.227559, loss_all: 0.436126,
+[epoch 556] loss_all: 2.155720
+train_ill length: 11777
+ joint loss: 0.518883, loss_all: 0.581649,
+ joint loss: 0.497594, loss_all: 0.571004,
+ joint loss: 0.492380, loss_all: 0.568397,
+ joint loss: 0.218834, loss_all: 0.431624,
+[epoch 557] loss_all: 2.152675
+train_ill length: 11777
+ joint loss: 0.485854, loss_all: 0.564983,
+ joint loss: 0.500598, loss_all: 0.572355,
+ joint loss: 0.496590, loss_all: 0.570351,
+ joint loss: 0.240362, loss_all: 0.442237,
+[epoch 558] loss_all: 2.149925
+train_ill length: 11777
+ joint loss: 0.489734, loss_all: 0.566786,
+ joint loss: 0.499408, loss_all: 0.571622,
+ joint loss: 0.499189, loss_all: 0.571513,
+ joint loss: 0.231905, loss_all: 0.437871,
+[epoch 559] loss_all: 2.147792
+[epoch 559] #links in candidate set: 189
+
+[epoch 559] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6825 0.8582 0.9166], mr = 68.646, mrr = 0.746, time = 2.9920 s 
+r2l: acc of top [1, 10, 50] = [0.6825 0.8606 0.9161], mr = 68.600, mrr = 0.747, time = 2.9923 s 
+
+train_ill length: 11777
+ joint loss: 0.489490, loss_all: 0.566472,
+ joint loss: 0.495081, loss_all: 0.569268,
+ joint loss: 0.493893, loss_all: 0.568674,
+ joint loss: 0.224165, loss_all: 0.433810,
+[epoch 560] loss_all: 2.138223
+train_ill length: 11777
+ joint loss: 0.496560, loss_all: 0.569900,
+ joint loss: 0.498023, loss_all: 0.570631,
+ joint loss: 0.484198, loss_all: 0.563719,
+ joint loss: 0.220964, loss_all: 0.432102,
+[epoch 561] loss_all: 2.136352
+train_ill length: 11777
+ joint loss: 0.490925, loss_all: 0.566849,
+ joint loss: 0.496781, loss_all: 0.569776,
+ joint loss: 0.482140, loss_all: 0.562456,
+ joint loss: 0.216340, loss_all: 0.429556,
+[epoch 562] loss_all: 2.128637
+train_ill length: 11777
+ joint loss: 0.493787, loss_all: 0.568169,
+ joint loss: 0.494535, loss_all: 0.568543,
+ joint loss: 0.488673, loss_all: 0.565612,
+ joint loss: 0.209274, loss_all: 0.425912,
+[epoch 563] loss_all: 2.128235
+train_ill length: 11777
+ joint loss: 0.494887, loss_all: 0.568558,
+ joint loss: 0.478069, loss_all: 0.560149,
+ joint loss: 0.482453, loss_all: 0.562341,
+ joint loss: 0.225890, loss_all: 0.434060,
+[epoch 564] loss_all: 2.125109
+[epoch 564] #links in candidate set: 178
+train_ill length: 11777
+ joint loss: 0.483730, loss_all: 0.562837,
+ joint loss: 0.484261, loss_all: 0.563103,
+ joint loss: 0.488070, loss_all: 0.565007,
+ joint loss: 0.231243, loss_all: 0.436593,
+[epoch 565] loss_all: 2.127540
+train_ill length: 11777
+ joint loss: 0.483548, loss_all: 0.562582,
+ joint loss: 0.485555, loss_all: 0.563586,
+ joint loss: 0.480496, loss_all: 0.561056,
+ joint loss: 0.215418, loss_all: 0.428517,
+[epoch 566] loss_all: 2.115742
+train_ill length: 11777
+ joint loss: 0.483498, loss_all: 0.562395,
+ joint loss: 0.484051, loss_all: 0.562672,
+ joint loss: 0.479889, loss_all: 0.560591,
+ joint loss: 0.212151, loss_all: 0.426722,
+[epoch 567] loss_all: 2.112381
+train_ill length: 11777
+ joint loss: 0.479806, loss_all: 0.560416,
+ joint loss: 0.479341, loss_all: 0.560184,
+ joint loss: 0.485243, loss_all: 0.563134,
+ joint loss: 0.208929, loss_all: 0.424977,
+[epoch 568] loss_all: 2.108711
+train_ill length: 11777
+ joint loss: 0.477840, loss_all: 0.559274,
+ joint loss: 0.481296, loss_all: 0.561002,
+ joint loss: 0.482489, loss_all: 0.561598,
+ joint loss: 0.208940, loss_all: 0.424824,
+[epoch 569] loss_all: 2.106697
+[epoch 569] #links in candidate set: 169
+
+[epoch 569] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6824 0.8573 0.9159], mr = 69.628, mrr = 0.746, time = 2.8883 s 
+r2l: acc of top [1, 10, 50] = [0.6821 0.861  0.9157], mr = 69.258, mrr = 0.747, time = 2.8886 s 
+
+train_ill length: 11777
+ joint loss: 0.473600, loss_all: 0.556994,
+ joint loss: 0.476339, loss_all: 0.558364,
+ joint loss: 0.480692, loss_all: 0.560540,
+ joint loss: 0.205980, loss_all: 0.423184,
+[epoch 570] loss_all: 2.099082
+train_ill length: 11777
+ joint loss: 0.476978, loss_all: 0.558475,
+ joint loss: 0.481727, loss_all: 0.560849,
+ joint loss: 0.472015, loss_all: 0.555993,
+ joint loss: 0.210587, loss_all: 0.425279,
+[epoch 571] loss_all: 2.100596
+train_ill length: 11777
+ joint loss: 0.473561, loss_all: 0.556634,
+ joint loss: 0.468089, loss_all: 0.553898,
+ joint loss: 0.477665, loss_all: 0.558687,
+ joint loss: 0.211105, loss_all: 0.425406,
+[epoch 572] loss_all: 2.094625
+train_ill length: 11777
+ joint loss: 0.469271, loss_all: 0.554336,
+ joint loss: 0.471472, loss_all: 0.555436,
+ joint loss: 0.473674, loss_all: 0.556538,
+ joint loss: 0.207277, loss_all: 0.423339,
+[epoch 573] loss_all: 2.089649
+train_ill length: 11777
+ joint loss: 0.477162, loss_all: 0.558148,
+ joint loss: 0.469219, loss_all: 0.554177,
+ joint loss: 0.464694, loss_all: 0.551914,
+ joint loss: 0.205599, loss_all: 0.422367,
+[epoch 574] loss_all: 2.086606
+[epoch 574] #links in candidate set: 165
+train_ill length: 11777
+ joint loss: 0.467021, loss_all: 0.552908,
+ joint loss: 0.472501, loss_all: 0.555648,
+ joint loss: 0.472451, loss_all: 0.555623,
+ joint loss: 0.207440, loss_all: 0.423118,
+[epoch 575] loss_all: 2.087297
+train_ill length: 11777
+ joint loss: 0.459050, loss_all: 0.548746,
+ joint loss: 0.472189, loss_all: 0.555316,
+ joint loss: 0.462098, loss_all: 0.550270,
+ joint loss: 0.214472, loss_all: 0.426458,
+[epoch 576] loss_all: 2.080791
+train_ill length: 11777
+ joint loss: 0.457332, loss_all: 0.547724,
+ joint loss: 0.473687, loss_all: 0.555901,
+ joint loss: 0.471973, loss_all: 0.555044,
+ joint loss: 0.194198, loss_all: 0.416157,
+[epoch 577] loss_all: 2.074825
+train_ill length: 11777
+ joint loss: 0.464497, loss_all: 0.551162,
+ joint loss: 0.459666, loss_all: 0.548746,
+ joint loss: 0.465756, loss_all: 0.551791,
+ joint loss: 0.214296, loss_all: 0.426061,
+[epoch 578] loss_all: 2.077761
+train_ill length: 11777
+ joint loss: 0.465834, loss_all: 0.551670,
+ joint loss: 0.460316, loss_all: 0.548911,
+ joint loss: 0.463007, loss_all: 0.550257,
+ joint loss: 0.205755, loss_all: 0.421630,
+[epoch 579] loss_all: 2.072468
+[epoch 579] #links in candidate set: 162
+
+[epoch 579] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6822 0.8574 0.9156], mr = 71.079, mrr = 0.746, time = 3.0219 s 
+r2l: acc of top [1, 10, 50] = [0.6815 0.8601 0.9149], mr = 70.452, mrr = 0.746, time = 3.0222 s 
+
+train_ill length: 11777
+ joint loss: 0.464045, loss_all: 0.550611,
+ joint loss: 0.457556, loss_all: 0.547366,
+ joint loss: 0.463890, loss_all: 0.550534,
+ joint loss: 0.199086, loss_all: 0.418132,
+[epoch 580] loss_all: 2.066643
+train_ill length: 11777
+ joint loss: 0.461635, loss_all: 0.549266,
+ joint loss: 0.460263, loss_all: 0.548580,
+ joint loss: 0.466502, loss_all: 0.551700,
+ joint loss: 0.207629, loss_all: 0.422263,
+[epoch 581] loss_all: 2.071810
+train_ill length: 11777
+ joint loss: 0.460991, loss_all: 0.548809,
+ joint loss: 0.462908, loss_all: 0.549768,
+ joint loss: 0.453849, loss_all: 0.545238,
+ joint loss: 0.204174, loss_all: 0.420401,
+[epoch 582] loss_all: 2.064216
+train_ill length: 11777
+ joint loss: 0.466867, loss_all: 0.551563,
+ joint loss: 0.461670, loss_all: 0.548964,
+ joint loss: 0.451490, loss_all: 0.543874,
+ joint loss: 0.197417, loss_all: 0.416837,
+[epoch 583] loss_all: 2.061238
+train_ill length: 11777
+ joint loss: 0.461039, loss_all: 0.548528,
+ joint loss: 0.455010, loss_all: 0.545514,
+ joint loss: 0.450320, loss_all: 0.543168,
+ joint loss: 0.195371, loss_all: 0.415694,
+[epoch 584] loss_all: 2.052904
+[epoch 584] #links in candidate set: 161
+train_ill length: 11777
+ joint loss: 0.457255, loss_all: 0.546431,
+ joint loss: 0.458515, loss_all: 0.547061,
+ joint loss: 0.449882, loss_all: 0.542744,
+ joint loss: 0.203766, loss_all: 0.419687,
+[epoch 585] loss_all: 2.055923
+train_ill length: 11777
+ joint loss: 0.451787, loss_all: 0.543520,
+ joint loss: 0.454402, loss_all: 0.544827,
+ joint loss: 0.452843, loss_all: 0.544048,
+ joint loss: 0.203262, loss_all: 0.419257,
+[epoch 586] loss_all: 2.051652
+train_ill length: 11777
+ joint loss: 0.450759, loss_all: 0.542888,
+ joint loss: 0.456007, loss_all: 0.545511,
+ joint loss: 0.455956, loss_all: 0.545486,
+ joint loss: 0.196828, loss_all: 0.415922,
+[epoch 587] loss_all: 2.049808
+train_ill length: 11777
+ joint loss: 0.444599, loss_all: 0.539619,
+ joint loss: 0.450376, loss_all: 0.542508,
+ joint loss: 0.453584, loss_all: 0.544111,
+ joint loss: 0.201046, loss_all: 0.417843,
+[epoch 588] loss_all: 2.044080
+train_ill length: 11777
+ joint loss: 0.448700, loss_all: 0.541538,
+ joint loss: 0.452436, loss_all: 0.543406,
+ joint loss: 0.454985, loss_all: 0.544680,
+ joint loss: 0.198530, loss_all: 0.416453,
+[epoch 589] loss_all: 2.046078
+[epoch 589] #links in candidate set: 158
+
+[epoch 589] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6821 0.8569 0.915 ], mr = 72.336, mrr = 0.746, time = 2.8759 s 
+r2l: acc of top [1, 10, 50] = [0.6817 0.8604 0.9149], mr = 71.440, mrr = 0.746, time = 2.8762 s 
+
+train_ill length: 11777
+ joint loss: 0.455456, loss_all: 0.544770,
+ joint loss: 0.452488, loss_all: 0.543286,
+ joint loss: 0.444025, loss_all: 0.539054,
+ joint loss: 0.189519, loss_all: 0.411802,
+[epoch 590] loss_all: 2.038912
+train_ill length: 11777
+ joint loss: 0.448787, loss_all: 0.541284,
+ joint loss: 0.449623, loss_all: 0.541702,
+ joint loss: 0.448207, loss_all: 0.540994,
+ joint loss: 0.186102, loss_all: 0.409941,
+[epoch 591] loss_all: 2.033921
+train_ill length: 11777
+ joint loss: 0.443625, loss_all: 0.538527,
+ joint loss: 0.450916, loss_all: 0.542173,
+ joint loss: 0.442935, loss_all: 0.538182,
+ joint loss: 0.194824, loss_all: 0.414126,
+[epoch 592] loss_all: 2.033008
+train_ill length: 11777
+ joint loss: 0.442035, loss_all: 0.537588,
+ joint loss: 0.446906, loss_all: 0.540024,
+ joint loss: 0.446516, loss_all: 0.539829,
+ joint loss: 0.192105, loss_all: 0.412623,
+[epoch 593] loss_all: 2.030065
+train_ill length: 11777
+ joint loss: 0.442726, loss_all: 0.537752,
+ joint loss: 0.443184, loss_all: 0.537981,
+ joint loss: 0.441662, loss_all: 0.537219,
+ joint loss: 0.191989, loss_all: 0.412383,
+[epoch 594] loss_all: 2.025335
+[epoch 594] #links in candidate set: 157
+train_ill length: 11777
+ joint loss: 0.439335, loss_all: 0.535885,
+ joint loss: 0.441144, loss_all: 0.536790,
+ joint loss: 0.451238, loss_all: 0.541837,
+ joint loss: 0.195797, loss_all: 0.414117,
+[epoch 595] loss_all: 2.028629
+train_ill length: 11777
+ joint loss: 0.449312, loss_all: 0.540729,
+ joint loss: 0.438674, loss_all: 0.535410,
+ joint loss: 0.442124, loss_all: 0.537135,
+ joint loss: 0.186665, loss_all: 0.409406,
+[epoch 596] loss_all: 2.022680
+train_ill length: 11777
+ joint loss: 0.450201, loss_all: 0.541002,
+ joint loss: 0.440929, loss_all: 0.536366,
+ joint loss: 0.437109, loss_all: 0.534456,
+ joint loss: 0.181456, loss_all: 0.406630,
+[epoch 597] loss_all: 2.018455
+train_ill length: 11777
+ joint loss: 0.435658, loss_all: 0.533606,
+ joint loss: 0.437474, loss_all: 0.534514,
+ joint loss: 0.442192, loss_all: 0.536873,
+ joint loss: 0.190581, loss_all: 0.411068,
+[epoch 598] loss_all: 2.016062
+train_ill length: 11777
+ joint loss: 0.435586, loss_all: 0.533405,
+ joint loss: 0.435908, loss_all: 0.533567,
+ joint loss: 0.438576, loss_all: 0.534900,
+ joint loss: 0.194417, loss_all: 0.412821,
+[epoch 599] loss_all: 2.014693
+[epoch 599] #links in candidate set: 151
+
+#new_links_elect: 151
+train_ill.shape: (11928, 2)
+#true_links: 26
+true link ratio: 17.2%
+#entity not in train set: 3023 (left) 914 (right)
+
+[epoch 599] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6822 0.8564 0.9144], mr = 73.987, mrr = 0.746, time = 2.9771 s 
+r2l: acc of top [1, 10, 50] = [0.6808 0.8586 0.9141], mr = 73.021, mrr = 0.745, time = 2.9774 s 
+
+AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.0005
+    maximize: False
+    weight_decay: 0.01
+)
+train_ill length: 11928
+ joint loss: 0.483740, loss_all: 0.557305,
+ joint loss: 0.499298, loss_all: 0.565084,
+ joint loss: 0.462874, loss_all: 0.546872,
+ joint loss: 0.248373, loss_all: 0.439621,
+[epoch 600] loss_all: 2.108881
+train_ill length: 11928
+ joint loss: 0.486077, loss_all: 0.558338,
+ joint loss: 0.471407, loss_all: 0.551003,
+ joint loss: 0.483191, loss_all: 0.556895,
+ joint loss: 0.240348, loss_all: 0.435474,
+[epoch 601] loss_all: 2.101710
+train_ill length: 11928
+ joint loss: 0.476594, loss_all: 0.553431,
+ joint loss: 0.476834, loss_all: 0.553551,
+ joint loss: 0.476579, loss_all: 0.553424,
+ joint loss: 0.246984, loss_all: 0.438626,
+[epoch 602] loss_all: 2.099032
+train_ill length: 11928
+ joint loss: 0.479662, loss_all: 0.554796,
+ joint loss: 0.463600, loss_all: 0.546765,
+ joint loss: 0.481583, loss_all: 0.555756,
+ joint loss: 0.250134, loss_all: 0.440032,
+[epoch 603] loss_all: 2.097349
+train_ill length: 11928
+ joint loss: 0.469232, loss_all: 0.549479,
+ joint loss: 0.466330, loss_all: 0.548029,
+ joint loss: 0.481634, loss_all: 0.555681,
+ joint loss: 0.235565, loss_all: 0.432646,
+[epoch 604] loss_all: 2.085835
+[epoch 604] #links in candidate set: 195
+train_ill length: 11928
+ joint loss: 0.482175, loss_all: 0.555732,
+ joint loss: 0.469169, loss_all: 0.549229,
+ joint loss: 0.472157, loss_all: 0.550723,
+ joint loss: 0.221453, loss_all: 0.425371,
+[epoch 605] loss_all: 2.081054
+train_ill length: 11928
+ joint loss: 0.471951, loss_all: 0.550486,
+ joint loss: 0.466237, loss_all: 0.547629,
+ joint loss: 0.470252, loss_all: 0.549637,
+ joint loss: 0.230495, loss_all: 0.429758,
+[epoch 606] loss_all: 2.077511
+train_ill length: 11928
+ joint loss: 0.468517, loss_all: 0.548592,
+ joint loss: 0.466179, loss_all: 0.547423,
+ joint loss: 0.473772, loss_all: 0.551220,
+ joint loss: 0.228419, loss_all: 0.428543,
+[epoch 607] loss_all: 2.075778
+train_ill length: 11928
+ joint loss: 0.457751, loss_all: 0.543069,
+ joint loss: 0.470133, loss_all: 0.549261,
+ joint loss: 0.465919, loss_all: 0.547154,
+ joint loss: 0.234757, loss_all: 0.431572,
+[epoch 608] loss_all: 2.071057
+train_ill length: 11928
+ joint loss: 0.461099, loss_all: 0.544564,
+ joint loss: 0.460604, loss_all: 0.544316,
+ joint loss: 0.470475, loss_all: 0.549252,
+ joint loss: 0.223715, loss_all: 0.425872,
+[epoch 609] loss_all: 2.064004
+[epoch 609] #links in candidate set: 159
+
+[epoch 609] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6833 0.8571 0.9148], mr = 74.568, mrr = 0.746, time = 3.0016 s 
+r2l: acc of top [1, 10, 50] = [0.6816 0.8587 0.9145], mr = 73.581, mrr = 0.746, time = 3.0019 s 
+
+train_ill length: 11928
+ joint loss: 0.466486, loss_all: 0.547105,
+ joint loss: 0.456284, loss_all: 0.542005,
+ joint loss: 0.465140, loss_all: 0.546432,
+ joint loss: 0.221261, loss_all: 0.424493,
+[epoch 610] loss_all: 2.060035
+train_ill length: 11928
+ joint loss: 0.467807, loss_all: 0.547615,
+ joint loss: 0.457730, loss_all: 0.542577,
+ joint loss: 0.459721, loss_all: 0.543572,
+ joint loss: 0.230693, loss_all: 0.429058,
+[epoch 611] loss_all: 2.062822
+train_ill length: 11928
+ joint loss: 0.454479, loss_all: 0.540768,
+ joint loss: 0.457265, loss_all: 0.542162,
+ joint loss: 0.462534, loss_all: 0.544796,
+ joint loss: 0.225583, loss_all: 0.426320,
+[epoch 612] loss_all: 2.054046
+train_ill length: 11928
+ joint loss: 0.458594, loss_all: 0.542642,
+ joint loss: 0.455480, loss_all: 0.541085,
+ joint loss: 0.461455, loss_all: 0.544072,
+ joint loss: 0.231151, loss_all: 0.428920,
+[epoch 613] loss_all: 2.056719
+train_ill length: 11928
+ joint loss: 0.464046, loss_all: 0.545344,
+ joint loss: 0.445373, loss_all: 0.536007,
+ joint loss: 0.460669, loss_all: 0.543655,
+ joint loss: 0.217520, loss_all: 0.422081,
+[epoch 614] loss_all: 2.047086
+[epoch 614] #links in candidate set: 149
+train_ill length: 11928
+ joint loss: 0.454398, loss_all: 0.540243,
+ joint loss: 0.462200, loss_all: 0.544143,
+ joint loss: 0.458120, loss_all: 0.542103,
+ joint loss: 0.216012, loss_all: 0.421049,
+[epoch 615] loss_all: 2.047539
+train_ill length: 11928
+ joint loss: 0.455767, loss_all: 0.540823,
+ joint loss: 0.447258, loss_all: 0.536569,
+ joint loss: 0.458577, loss_all: 0.542228,
+ joint loss: 0.219949, loss_all: 0.422914,
+[epoch 616] loss_all: 2.042534
+train_ill length: 11928
+ joint loss: 0.448648, loss_all: 0.537103,
+ joint loss: 0.453313, loss_all: 0.539436,
+ joint loss: 0.454791, loss_all: 0.540174,
+ joint loss: 0.226487, loss_all: 0.426023,
+[epoch 617] loss_all: 2.042736
+train_ill length: 11928
+ joint loss: 0.456967, loss_all: 0.541069,
+ joint loss: 0.445943, loss_all: 0.535557,
+ joint loss: 0.442888, loss_all: 0.534029,
+ joint loss: 0.224527, loss_all: 0.424849,
+[epoch 618] loss_all: 2.035504
+train_ill length: 11928
+ joint loss: 0.447711, loss_all: 0.536306,
+ joint loss: 0.450586, loss_all: 0.537744,
+ joint loss: 0.453800, loss_all: 0.539351,
+ joint loss: 0.216647, loss_all: 0.420774,
+[epoch 619] loss_all: 2.034175
+[epoch 619] #links in candidate set: 141
+
+[epoch 619] checkpoint!
+inner-view loss weights: tensor([1., 1., 1., 1., 1., 1.], device='cuda:0')
+l2r: acc of top [1, 10, 50] = [0.6841 0.8564 0.9147], mr = 75.670, mrr = 0.747, time = 2.8432 s 
+r2l: acc of top [1, 10, 50] = [0.6813 0.8586 0.9145], mr = 74.414, mrr = 0.746, time = 2.8435 s 
+
+train_ill length: 11928
+ joint loss: 0.446680, loss_all: 0.535631,
+ joint loss: 0.447624, loss_all: 0.536102,
+ joint loss: 0.452515, loss_all: 0.538548,
+ joint loss: 0.206032, loss_all: 0.415306,
