@@ -1,4 +1,4 @@
-# PidREA
+# PidEA
 
 The code of paper _**PidEA: Cross-modal Partial Information Decomposition for Multi-modal Entity Alignment**_.
 
