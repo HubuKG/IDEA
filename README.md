@@ -1,6 +1,6 @@
-# PidEA
+# IDEA
 
-The code of paper _**PidEA: Cross-modal Partial Information Decomposition for Multi-modal Entity Alignment**_.
+The code of paper _**IDEA: Cross-modal Partial Information Decomposition for Multi-modal Entity Alignment**_.
 
 
 ## Datasets
