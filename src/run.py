@@ -52,7 +52,7 @@ def load_img_features_use_mean_img(ent_num, file_dir, triples):
     return img_features
 
 
-class IpadEA:
+class IDEA:
 
     def __init__(self):
 
@@ -1021,5 +1021,5 @@ class IpadEA:
 
 
 if __name__ == "__main__":
-    model = IpadEA()
+    model = IDEA()
     model.train()
